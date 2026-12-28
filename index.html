@@ -1,0 +1,4144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Gemini 9 - نظام التواصل الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        /* ============================================
+           GEMINI 9 — Modern Design System
+           ============================================ */
+        :root {
+            /* Surfaces */
+            --bg-deep: #06080c;
+            --bg-base: #0b0e14;
+            --bg-elevated: #12161f;
+            --bg-card: #161b26;
+            --bg-input: #1a2030;
+            --bg-hover: #1f2636;
+
+            /* Accent */
+            --accent: #00e5a0;
+            --accent-dim: #00c489;
+            --accent-glow: rgba(0, 229, 160, 0.22);
+            --accent-soft: rgba(0, 229, 160, 0.10);
+            --cyan: #00c2ff;
+            --cyan-glow: rgba(0, 194, 255, 0.15);
+
+            /* Semantic */
+            --danger: #ff4d6a;
+            --danger-soft: rgba(255, 77, 106, 0.12);
+            --warning: #ffb020;
+
+            /* Text */
+            --text-primary: #f2f5fa;
+            --text-secondary: #8b97ad;
+            --text-muted: #5c6b82;
+            --text-on-accent: #03150e;
+
+            /* Borders */
+            --border: rgba(255, 255, 255, 0.07);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --border-accent: rgba(0, 229, 160, 0.35);
+
+            /* Radius */
+            --r-xs: 8px;
+            --r-sm: 12px;
+            --r-md: 16px;
+            --r-lg: 20px;
+            --r-xl: 24px;
+            --r-full: 999px;
+
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+            --shadow-glow: 0 0 24px var(--accent-glow);
+
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+        }
+
+        [data-theme="light"] {
+            --bg-deep: #eef2f7;
+            --bg-base: #f5f8fc;
+            --bg-elevated: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #e8eef6;
+            --bg-hover: #dfe7f2;
+            --accent: #00b87a;
+            --accent-dim: #009966;
+            --accent-glow: rgba(0, 184, 122, 0.18);
+            --accent-soft: rgba(0, 184, 122, 0.08);
+            --cyan: #0090d0;
+            --danger: #e02445;
+            --danger-soft: rgba(224, 36, 69, 0.08);
+            --text-primary: #141c28;
+            --text-secondary: #5a6a80;
+            --text-muted: #8a9ab0;
+            --text-on-accent: #ffffff;
+            --border: rgba(0, 0, 0, 0.06);
+            --border-strong: rgba(0, 0, 0, 0.12);
+            --border-accent: rgba(0, 184, 122, 0.3);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
+            --shadow-glow: 0 0 20px var(--accent-glow);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+            transition: background 0.35s ease;
+        }
+
+        /* Ambient background glow */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 229, 160, 0.07), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 90% 100%, rgba(0, 194, 255, 0.05), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        [data-theme="light"] body::before {
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 184, 122, 0.05), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 90% 100%, rgba(0, 144, 208, 0.04), transparent 50%);
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            background: var(--bg-base);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 0 0 1px var(--border), var(--shadow-lg);
+        }
+
+        @media (min-width: 500px) {
+            .app-shell {
+                border-radius: var(--r-xl);
+                margin: 12px 0;
+                height: calc(100dvh - 24px);
+            }
+        }
+
+        .hidden { display: none !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+        [data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+            color: var(--text-on-accent);
+            border: none;
+            padding: 13px 20px;
+            border-radius: var(--r-md);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 4px 16px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+            letter-spacing: 0.2px;
+        }
+        .btn:hover { filter: brightness(1.08); box-shadow: 0 6px 22px var(--accent-glow); }
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-sm);
+            font-weight: 600;
+        }
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-accent);
+            filter: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff5c78 0%, #d91a40 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(255, 77, 106, 0.3);
+        }
+        .btn-danger:hover { filter: brightness(1.08); }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 12.5px;
+            border-radius: var(--r-sm);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            box-shadow: none;
+            font-weight: 600;
+        }
+        .btn-ghost:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            filter: none;
+            box-shadow: none;
+        }
+
+        /* ========== INPUTS ========== */
+        .input-field {
+            width: 100%;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border);
+            padding: 13px 16px;
+            border-radius: var(--r-md);
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            user-select: text;
+        }
+        .input-field::placeholder { color: var(--text-muted); }
+        .input-field:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            background: var(--bg-elevated);
+        }
+        textarea.input-field {
+            resize: vertical;
+            min-height: 72px;
+            line-height: 1.5;
+        }
+
+        /* ========== LOGIN ========== */
+        .auth-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px 22px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .brand-hero {
+            text-align: center;
+            padding: 16px 0 8px;
+        }
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, var(--accent) 0%, var(--cyan) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--text-on-accent);
+            box-shadow: 0 12px 32px var(--accent-glow), 0 0 0 3px rgba(255,255,255,0.08);
+            position: relative;
+        }
+        .brand-logo::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 26px;
+            border: 1.5px solid var(--border-accent);
+            opacity: 0.5;
+        }
+        .brand-hero h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .brand-hero p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-xl);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow-md);
+            transition: border-color 0.25s;
+        }
+        .auth-card.highlight {
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-md), 0 0 0 1px var(--accent-soft);
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .card-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+        .card-badge.white { color: var(--text-primary); }
+        .card-badge.white::before { background: var(--text-secondary); box-shadow: none; }
+
+        .google-icon-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            color: #1a1a1a;
+            font-weight: 800;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .or-divider::before, .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+        }
+
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 64px;
+            z-index: 20;
+        }
+        [data-theme="light"] .top-bar {
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .sender-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--accent), var(--accent-dim));
+            color: var(--text-on-accent);
+            font-weight: 800;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2.5px solid rgba(255,255,255,0.15);
+            box-shadow: 0 4px 12px var(--accent-glow);
+            flex-shrink: 0;
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .icon-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--r-sm);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+        .icon-action-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .icon-action-btn:active { transform: scale(0.93); }
+
+        /* ========== CHAT ========== */
+        .chat-stream {
+            flex: 1;
+            padding: 18px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: transparent;
+        }
+
+        .empty-chat-hint {
+            margin: auto;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1.5px dashed var(--border-strong);
+            padding: 28px 24px;
+            border-radius: var(--r-xl);
+            max-width: 300px;
+            box-shadow: var(--shadow-sm);
+        }
+        .empty-chat-hint strong { color: var(--accent); }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.55;
+            word-wrap: break-word;
+            position: relative;
+            animation: msgIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .bubble-out {
+            background: linear-gradient(145deg, var(--accent) 0%, var(--accent-dim) 100%);
+            color: var(--text-on-accent);
+            font-weight: 600;
+            align-self: flex-start;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .bubble-in {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            align-self: flex-end;
+            border-bottom-left-radius: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bubble-time {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .media-preview {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: var(--r-sm);
+            margin-top: 6px;
+            display: block;
+            border: 1px solid var(--border);
+        }
+
+        /* Start Message Panel */
+        .start-service-panel {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-strong);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 -8px 32px rgba(0,0,0,0.3);
+            z-index: 30;
+        }
+        [data-theme="light"] .start-service-panel {
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.06);
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .choice-chip {
+            padding: 9px 16px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--r-full);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        .choice-chip:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .choice-chip.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+            border-color: transparent;
+            color: var(--text-on-accent);
+            box-shadow: 0 3px 12px var(--accent-glow);
+            font-weight: 700;
+        }
+        .choice-chip.long-pressing {
+            transform: scale(0.94);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* ========== COMPOSER ========== */
+        .composer-bar {
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            padding: 10px 12px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+        [data-theme="light"] .composer-bar {
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .composer-input {
+            flex: 1;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border);
+            color: var(--text-primary);
+            padding: 11px 16px;
+            border-radius: var(--r-full);
+            font-size: 14px;
+            outline: none;
+            user-select: text;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .composer-input::placeholder { color: var(--text-muted); }
+        .composer-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .round-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .round-btn:active { transform: scale(0.9); }
+
+        .round-btn.send {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(145deg, #00f5b0 0%, #00d4e8 100%);
+            color: #03150e;
+            box-shadow: 0 4px 18px rgba(0, 245, 176, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .round-btn.send:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 24px rgba(0, 245, 176, 0.45);
+        }
+        .round-btn.send:active { transform: scale(0.92); }
+
+        .round-btn.tool {
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-strong);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .round-btn.tool:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ========== FLOATING MENU ========== */
+        .floating-menu {
+            position: absolute;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-md);
+            padding: 6px;
+            min-width: 170px;
+            z-index: 150;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            animation: menuIn 0.15s ease;
+        }
+        @keyframes menuIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .floating-item {
+            padding: 11px 14px;
+            border-radius: var(--r-sm);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.12s, color 0.12s;
+        }
+        .floating-item:hover, .floating-item:active {
+            background: var(--accent);
+            color: var(--text-on-accent);
+        }
+
+        /* ========== ADMIN PAGES ========== */
+        .page-body {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .strip-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.15s ease;
+            position: relative;
+        }
+        .strip-card:hover {
+            border-color: var(--border-accent);
+            background: var(--bg-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .strip-card:active { transform: scale(0.985); }
+        .strip-card.long-pressing {
+            transform: scale(0.97);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .strip-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        .strip-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .segment-bar {
+            display: flex;
+            background: var(--bg-input);
+            padding: 4px;
+            border-radius: var(--r-md);
+            border: 1px solid var(--border);
+            gap: 3px;
+        }
+        .segment-btn {
+            flex: 1;
+            padding: 9px 10px;
+            border-radius: var(--r-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .segment-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+            color: var(--text-on-accent);
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .setting-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.15s ease;
+        }
+        .setting-row:hover {
+            border-color: var(--border-accent);
+            background: var(--bg-hover);
+        }
+        .setting-row:active { transform: scale(0.99); }
+        .setting-row.danger {
+            border-color: rgba(255, 77, 106, 0.3);
+            color: #ff8a9e;
+        }
+        .setting-row.danger:hover {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+        }
+
+        /* Stats cards */
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-card.highlight {
+            border-color: var(--border-accent);
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+        .stat-card.highlight .stat-value { color: var(--accent); }
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ========== BOTTOM TABS ========== */
+        .bottom-tabs {
+            background: rgba(11, 14, 20, 0.94);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 6px 4px 8px;
+            gap: 2px;
+        }
+        [data-theme="light"] .bottom-tabs {
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .tab-item {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 2px;
+            border-radius: var(--r-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .tab-item svg {
+            transition: transform 0.18s ease;
+        }
+        .tab-item.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .tab-item.active svg {
+            transform: scale(1.08);
+        }
+        .tab-item:hover:not(.active) {
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* ========== DRAWER ========== */
+        .backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .drawer-panel {
+            width: 82%;
+            max-width: 300px;
+            height: 100%;
+            background: var(--bg-elevated);
+            border-right: 1px solid var(--border-strong);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 12px 0 40px rgba(0,0,0,0.4);
+            animation: drawerIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        @keyframes drawerIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        .conv-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .conv-row:hover { border-color: var(--border-accent); }
+        .conv-row.active-conv {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-center {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-xl);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 85dvh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: modalIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.94) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .modal-card label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: -6px;
+        }
+
+        /* ========== TOAST ========== */
+        .toast-banner {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1.5px solid var(--accent);
+            padding: 11px 20px;
+            border-radius: var(--r-full);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 999;
+            box-shadow: var(--shadow-md), 0 0 20px var(--accent-glow);
+            white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: toastIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Long-press progress */
+        .lp-progress {
+            position: absolute;
+            inset: -3px;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            background: conic-gradient(var(--accent) var(--lp-angle, 0deg), transparent 0deg);
+            transition: opacity 0.1s;
+            z-index: 1;
+        }
+        .lp-progress.visible { opacity: 0.6; }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 50;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--r-sm);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.15s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Activity log */
+        .log-item {
+            padding: 12px 14px;
+            border-radius: var(--r-sm);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .log-item strong { color: var(--text-primary); font-weight: 700; }
+
+        /* Upload progress */
+        .upload-progress {
+            height: 3px;
+            background: var(--bg-input);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .upload-progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.2s;
+        }
+
+
+        /* App stopped / killed screens */
+        .app-lock-screen {
+            position: absolute;
+            inset: 0;
+            background: #000;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            padding: 24px;
+        }
+        .app-lock-box {
+            background: #c62828;
+            color: #fff;
+            padding: 18px 28px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(198, 40, 40, 0.45);
+            max-width: 90%;
+        }
+        .app-status-banner {
+            background: rgba(198, 40, 40, 0.15);
+            border: 1px solid rgba(255, 77, 106, 0.45);
+            color: #ff8a9e;
+            text-align: center;
+            padding: 10px 14px;
+            border-radius: var(--r-md);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .device-accounts-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--r-xl);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow-md), 0 0 0 1px var(--accent-soft);
+        }
+        .device-account-row {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .device-account-row:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .device-account-row .da-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .device-account-row .da-code {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Section title helper */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+    
+        /* Supabase Controller Panel */
+        .supabase-panel {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-accent);
+            border-radius: var(--r-md);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent-soft);
+        }
+        .supabase-panel h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .supabase-panel .field {
+            margin: 10px 0;
+        }
+        .supabase-panel .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .supabase-panel .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .supabase-panel .actions button {
+            flex: 1;
+        }
+        .sync-badge {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .sync-badge.connected {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin: 16px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+    <div id="toast-box" class="toast-banner hidden"></div>
+
+    <div id="app-killed-screen" class="app-lock-screen hidden">
+        <div class="app-lock-box">لم يعد التطبيق متوفر</div>
+    </div>
+    <div id="app-stopped-screen" class="app-lock-screen hidden" style="z-index: 450;" onclick="hideStoppedOverlay()">
+        <div class="app-lock-box">تم إيقاف التطبيق</div>
+        <div style="color:#aaa; font-size:12px; margin-top:8px;">اضغط للرجوع</div>
+    </div>
+
+
+    <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل المظهر">🌙</button>
+
+    <!-- ================= 1. LOGIN ================= -->
+    <div id="screen-login" class="auth-scroll">
+        <div class="brand-hero">
+            <div class="brand-logo">G</div>
+            <h1>مرحباً بك</h1>
+            <p>سجّل دخولك للمتابعة والتواصل المباشر</p>
+        </div>
+
+        <div id="app-status-banner" class="app-status-banner hidden">تم إيقاف التطبيق</div>
+
+        <!-- ===== حسابات هذا الجهاز ===== -->
+        <div id="device-accounts-section" class="device-accounts-card hidden">
+            <div class="card-badge">حسابات هذا الجهاز</div>
+            <div id="device-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- ===== 1. تسجيل حساب جديد ===== -->
+        <div class="auth-card">
+            <div class="card-badge">تسجيل حساب جديد</div>
+            <input type="text" id="reg-name" class="input-field" placeholder="أدخل إسمك" autocomplete="name">
+            <input type="text" id="reg-code" class="input-field" placeholder="الكود" autocomplete="off">
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" id="reg-pin" class="input-field" placeholder="الرقم السري الخاص بك" style="flex: 1;" autocomplete="off">
+                <button type="button" class="btn btn-secondary btn-sm" style="padding: 12px 14px; white-space: nowrap;" onclick="autoGenerateUniquePin()">تلقائي</button>
+            </div>
+            <input type="email" id="reg-google" class="input-field" placeholder="حساب جوجل (اختياري)" autocomplete="email">
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="triggerDeviceGooglePicker('new')">
+                <span class="google-icon-circle">G</span>
+                <span>اختر حساب جوجل من الجهاز</span>
+            </button>
+            <button type="button" class="btn" style="width: 100%;" onclick="handleNewRegistration()">إنشاء حساب ودخول</button>
+        </div>
+
+        <div class="or-divider">أو</div>
+
+        <!-- ===== 2. تسجيل بحساب قديم (اسم + كود + رقم سري) ===== -->
+        <div class="auth-card highlight">
+            <div class="card-badge">تسجيل بحساب قديم</div>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-top:-4px; line-height:1.5;">أدخل الاسم والكود والرقم السري لحسابك السابق</p>
+            <input type="text" id="old-name" class="input-field" placeholder="الإسم" autocomplete="name">
+            <input type="text" id="old-code" class="input-field" placeholder="الكود" autocomplete="off">
+            <input type="text" id="old-pin" class="input-field" placeholder="الرقم السري" autocomplete="off">
+            <button type="button" class="btn" style="width: 100%;" onclick="handleOldAccountLogin()">دخول بالحساب القديم</button>
+        </div>
+
+        <div class="or-divider">أو</div>
+
+        <!-- ===== 3. دخول بحساب جوجل فقط ===== -->
+        <div class="auth-card">
+            <div class="card-badge white">دخول بحساب جوجل</div>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-top:-4px; line-height:1.5;">لو كنت مسجّل بحساب جوجل من قبل، ادخل به مباشرة</p>
+            <input type="email" id="login-google-existing" class="input-field" placeholder="اكتب حساب جوجل المسجل سابقاً" autocomplete="email">
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="triggerDeviceGooglePicker('existing')">
+                <span class="google-icon-circle">G</span>
+                <span>اختر حساب جوجل من الجهاز</span>
+            </button>
+            <button type="button" class="btn" style="width: 100%;" onclick="handleGoogleRestore()">دخول بحساب جوجل</button>
+        </div>
+    </div>
+
+    <!-- ================= 2. ADMIN VERIFY ================= -->
+    <div id="screen-admin-verify" class="auth-scroll hidden" style="justify-content: center;">
+        <div class="auth-card highlight">
+            <div class="brand-hero" style="padding-bottom: 0;">
+                <h1 style="font-size: 20px;">التحقق من المتحكم</h1>
+                <p>أدخل الأرقام السرية الأربعة للمتابعة</p>
+            </div>
+            <input type="password" id="adm-p1" class="input-field" placeholder="الرقم السري الأول" autocomplete="off">
+            <input type="password" id="adm-p2" class="input-field" placeholder="الرقم السري الثاني" autocomplete="off">
+            <input type="password" id="adm-p3" class="input-field" placeholder="الرقم السري الثالث" autocomplete="off">
+            <input type="password" id="adm-p4" class="input-field" placeholder="الرقم السري الرابع" autocomplete="off">
+            <button type="button" class="btn" style="width: 100%;" onclick="verifyAdminPasswords()">التالي</button>
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="switchToLogin()">رجوع</button>
+        </div>
+    </div>
+
+    <!-- ================= 3. CLIENT CHAT ================= -->
+    <div id="screen-client" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="top-bar">
+            <div class="sender-profile">
+                <div class="avatar-circle" id="client-header-avatar">م</div>
+                <div>
+                    <div id="client-header-name" style="font-weight: 700; font-size: 15px;">المتحكم بالتطبيق</div>
+                    <div id="client-conv-title" style="font-size: 11.5px; color: var(--accent); font-weight: 600;">محادثة 1</div>
+                </div>
+            </div>
+            <button type="button" class="icon-action-btn" onclick="openClientDrawer()" aria-label="القائمة">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="chat-stream" id="client-chat-box"></div>
+
+        <div id="client-start-msg-box" class="start-service-panel hidden">
+            <div id="start-msg-welcome" style="font-weight: 700; font-size: 14px;"></div>
+            <div id="start-msg-services" class="chip-group"></div>
+            <div id="start-msg-paths" class="hidden" style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border);"></div>
+            <div style="display: flex; gap: 8px; margin-top: 4px;">
+                <button type="button" class="btn btn-sm" style="flex: 1;" onclick="confirmStartSelection()">تأكيد</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="selectOtherOption()">شيء آخر</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="cancelStartSelection()">إلغاء</button>
+            </div>
+        </div>
+
+        <div class="composer-bar">
+            <div style="position: relative;">
+                <button type="button" class="round-btn tool" onclick="toggleStartMenu()" title="خيارات البدء">=</button>
+                <div id="client-start-popup" class="floating-menu hidden" style="bottom: 52px; right: 0;">
+                    <div class="floating-item" onclick="triggerStartMessage()">رسالة البدء</div>
+                </div>
+            </div>
+            <input type="text" id="client-msg-input" class="composer-input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter') sendClientMessage()">
+            <button type="button" class="round-btn send" onclick="sendClientMessage()" title="إرسال">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
+            <div style="position: relative;">
+                <button type="button" class="round-btn tool" onclick="toggleAttachMenu('client')" title="إرفاق">+</button>
+                <div id="client-attach-popup" class="floating-menu hidden" style="bottom: 52px; left: 0;">
+                    <div class="floating-item" onclick="triggerFileUpload('client', 'image')">📷 صورة</div>
+                    <div class="floating-item" onclick="triggerFileUpload('client', 'video')">🎬 فيديو</div>
+                    <div class="floating-item" onclick="triggerFileUpload('client', 'file')">📎 ملف</div>
+                    <div class="floating-item" onclick="triggerFileUpload('client', 'audio')">🎵 صوت</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 4. ADMIN DASHBOARD ================= -->
+    <div id="screen-admin" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="top-bar">
+            <div id="admin-page-title" style="font-weight: 800; font-size: 17px;">الدردشات</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="icon-action-btn" onclick="toggleTheme()" title="تبديل المظهر" style="width:36px;height:36px;font-size:16px;">🌙</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="confirmAdminLogout()">خروج</button>
+            </div>
+        </div>
+
+        <div id="admin-tab-chats" class="page-body">
+            <div id="admin-active-chats-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div id="admin-tab-status" class="page-body hidden">
+            <div class="segment-bar">
+                <button type="button" class="segment-btn active" id="btn-sub-ongoing" onclick="switchStatusSubTab('ongoing')">جاري المحادثة</button>
+                <button type="button" class="segment-btn" id="btn-sub-ended" onclick="switchStatusSubTab('ended')">إنتهت المحادثة</button>
+            </div>
+            <div id="admin-status-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div id="admin-tab-clients" class="page-body hidden">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="segment-bar" style="flex: 1;">
+                    <button type="button" class="segment-btn active" id="btn-filter-all" onclick="filterAllClients('all')">الكل</button>
+                    <button type="button" class="segment-btn" id="btn-filter-sent" onclick="filterAllClients('sent')">أرسلوا</button>
+                    <button type="button" class="segment-btn" id="btn-filter-unsent" onclick="filterAllClients('unsent')">لم يرسلوا</button>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="openAdEditorModal()">إعلان</button>
+            </div>
+            <input type="text" id="search-all-clients" class="input-field" placeholder="بحث بالإسم أو الكود..." oninput="renderAllClients()">
+            <div id="admin-all-clients-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div id="admin-tab-blocked" class="page-body hidden">
+            <input type="text" id="search-blocked-clients" class="input-field" placeholder="بحث بالإسم أو الكود..." oninput="renderBlockedClients()">
+            <div id="admin-blocked-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div id="admin-tab-settings" class="page-body hidden">
+
+            <!-- ================= المتحكم الرئيسي بالتطبيق (Supabase) ================= -->
+            <div class="section-label">المتحكم الرئيسي بالتطبيق</div>
+            <div class="supabase-panel">
+                <h3>☁ ربط Supabase السحابي</h3>
+                <div id="syncStatus" class="sync-badge">وضع التخزين المحلي</div>
+                <div class="field">
+                    <label>Project URL</label>
+                    <input id="sbUrl" class="input-field" value="https://usgbstspdjmgcyyynvbw.supabase.co" placeholder="https://xxxx.supabase.co">
+                </div>
+                <div class="field">
+                    <label>Anon Public Key</label>
+                    <input id="sbKey" class="input-field" value="sb_publishable_65EmPjq412svGZBogiln1w_CFQn-oRw" placeholder="الصق مفتاح anon public">
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn" onclick="saveSupabaseConfig()">حفظ ومزامنة</button>
+                    <button type="button" class="btn btn-secondary" onclick="pullFromCloud(true)">سحب الآن</button>
+                </div>
+                <p style="font-size:11.5px; color:var(--text-muted); line-height:1.6; margin-top:10px;">
+                    تُحفظ البيانات على الجهاز ومع Supabase عند ضبط الرابط والمفتاح.<br>
+                    هذا القسم هو المتحكم الرئيسي في مزامنة التطبيق بالكامل.
+                </p>
+            </div>
+            <div class="section-label">إعدادات التطبيق</div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px;">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total-clients">0</div>
+                    <div class="stat-label">عدد العملاء</div>
+                </div>
+                <div class="stat-card highlight">
+                    <div class="stat-value" id="stat-active-clients">0</div>
+                    <div class="stat-label">العملاء النشطون</div>
+                </div>
+            </div>
+            <div class="setting-row" onclick="openAppearanceSettings()">
+                <span>إعدادات الظهور</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="openLoginChangeSettings()">
+                <span>تغيير إعدادات الدخول</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="openAdminsListModal()">
+                <span>المتحكمون في التطبيق</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="openStartMsgSettings()">
+                <span>رسالة البدء</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="openDataManagement()">
+                <span>إدارة البيانات</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="openActivityLog()">
+                <span>سجل النشاط</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row" onclick="toggleTheme()">
+                <span>تبديل المظهر</span><span style="color: var(--text-muted); font-size:18px;">‹</span>
+            </div>
+            <div class="setting-row danger" onclick="triggerWipeData()">
+                <span>محو جميع بيانات التطبيق</span><span style="font-size:16px;">!</span>
+            </div>
+            <button type="button" id="btn-app-run-toggle" class="btn" style="width:100%; margin-top:4px;" onclick="toggleAppRunningFromSettings()">إعادة تشغيل التطبيق</button>
+            <div class="setting-row danger" onclick="openKillAppModal()" style="margin-top:4px;">
+                <span>إلغاء التطبيق</span><span style="font-size:16px;">!</span>
+            </div>
+        </div>
+
+        <div class="bottom-tabs">
+            <button type="button" class="tab-item active" id="nav-chats" onclick="switchAdminTab('chats')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>الدردشات</span>
+            </button>
+            <button type="button" class="tab-item" id="nav-status" onclick="switchAdminTab('status')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span>الحالة</span>
+            </button>
+            <button type="button" class="tab-item" id="nav-clients" onclick="switchAdminTab('clients')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>العملاء</span>
+            </button>
+            <button type="button" class="tab-item" id="nav-blocked" onclick="switchAdminTab('blocked')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                <span>الحظر</span>
+            </button>
+            <button type="button" class="tab-item" id="nav-settings" onclick="switchAdminTab('settings')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span>الإعدادات</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= 5. ADMIN CHAT ================= -->
+    <div id="screen-admin-chat" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="top-bar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminChat()">رجوع</button>
+                <div>
+                    <div id="adm-chat-client-name" style="font-weight: 700; font-size: 14px;">اسم العميل</div>
+                    <div style="font-size: 11px; color: var(--text-secondary);">
+                        الكود: <span id="adm-chat-client-code" style="color:var(--text-primary);"></span> · الشراء: <span id="adm-chat-purchase-code" style="color:var(--accent);">لا يوجد</span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="icon-action-btn" onclick="openAdminChatDrawer()" aria-label="محادثات العميل">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="chat-stream" id="admin-chat-box"></div>
+
+        <div class="composer-bar">
+            <input type="text" id="admin-msg-input" class="composer-input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter') sendAdminMessage()">
+            <button type="button" class="round-btn send" onclick="sendAdminMessage()" title="إرسال">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
+            <div style="position: relative;">
+                <button type="button" class="round-btn tool" onclick="toggleAttachMenu('admin')" title="إرفاق">+</button>
+                <div id="admin-attach-popup" class="floating-menu hidden" style="bottom: 52px; left: 0;">
+                    <div class="floating-item" onclick="triggerFileUpload('admin', 'image')">📷 صورة</div>
+                    <div class="floating-item" onclick="triggerFileUpload('admin', 'video')">🎬 فيديو</div>
+                    <div class="floating-item" onclick="triggerFileUpload('admin', 'file')">📎 ملف</div>
+                    <div class="floating-item" onclick="triggerFileUpload('admin', 'audio')">🎵 صوت</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="hidden-file-input" class="hidden" onchange="handleFileSelected(event)">
+    <input type="file" id="import-file-input" class="hidden" accept=".json" onchange="handleImportFile(event)">
+
+    <div id="drawer-container" class="backdrop hidden" onclick="closeDrawer(event)">
+        <div class="drawer-panel" onclick="event.stopPropagation()" id="drawer-body"></div>
+    </div>
+
+    <div id="modal-container" class="modal-center hidden">
+        <div class="modal-card" id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+   Gemini 9 Improved - Client-side only enhancements
+   - Custom modals instead of prompt/confirm
+   - IndexedDB for media
+   - File size limits
+   - Long-press visual feedback
+   - Sound notifications
+   - Light/Dark theme
+   - Export / Import
+   - Activity log
+   ============================================================ */
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+/* ===== Secrets obfuscation (client-side only — not true security) ===== */
+function _xd(arr, key) {
+    // XOR decode from number array
+    let out = '';
+    for (let i = 0; i < arr.length; i++) out += String.fromCharCode(arr[i] ^ key[i % key.length]);
+    return out;
+}
+const _K = [0x5A, 0x3C, 0x7E, 0x19, 0xA4, 0x2F, 0xB1, 0x08];
+// Encoded values — not readable as plain text in source
+const MASTER_PIN = _xd([106,13,78,41,148,23,132,63,106,15,78], _K);
+const DELETE_PIN = _xd([104,14,71,40], _K);
+const KILL_P1 = _xd([106,13,78,41,148,23,132,63,106,15,78], _K);
+const KILL_P2 = _xd([106,13,78,40,151,27,129,60,107,14,72], _K);
+const KILL_P3 = _xd([106,13,78,32,147,27,128,59,107,11,72], _K);
+const KILL_P4 = _xd([106,13,76,41,151,28,134,48,98,9,77], _K);
+const DEVICE_ACCOUNTS_KEY = "gemini9_device_accounts_v1";
+const MEDIA_DB_NAME = "gemini9_media_v1";
+const MEDIA_STORE = "files";
+
+function _defaultAdminSecrets() {
+    return {
+        name: _xd([21,123,49], _K),
+        code: _xd([107], _K),
+        p1: _xd([107,14,77,45,145,25,134,48], _K),
+        p2: _xd([98,11,72,44,144,28,131,57], _K),
+        p3: _xd([107,15,75,46], _K),
+        p4: _xd([104,8,72,33], _K),
+        entryCode: _xd([23,115,38,86], _K)
+    };
+}
+
+const _ads = _defaultAdminSecrets();
+const DEFAULT_STATE = {
+    adminConfig: {
+        name: _ads.name,
+        code: _ads.code,
+        p1: _ads.p1,
+        p2: _ads.p2,
+        p3: _ads.p3,
+        p4: _ads.p4,
+        entryCode: _ads.entryCode,
+        displayName: "المتحكم بالتطبيق",
+        displayAvatar: "",
+        adminsList: []
+    },
+    clients: [],
+    ads: { all: [], sent: [], unsent: [] },
+    startMessage: { welcome: "", services: [] },
+    currentUser: null,
+    settings: {
+        theme: "dark",
+        soundEnabled: true,
+        appRunning: true,
+        appKilled: false
+    },
+    activityLog: []
+};
+
+let appState = null;
+let mediaDB = null;
+
+// Runtime
+let activeClientConvId = null;
+let activeAdminTargetClientId = null;
+let activeAdminTargetConvId = null;
+let currentClientFilter = 'all';
+let currentStatusSubTab = 'ongoing';
+let pendingUploadTarget = null;
+let pendingUploadType = null;
+let selectedStartServiceId = null;
+let selectedStartTrail = [];
+let selectedStartMultiItems = [];
+let toastTimer = null;
+let editingServiceIdForPaths = null;
+let adminSelectedPathTrail = [];
+let lastMessageCount = 0;
+
+/* ================= STORAGE ================= */
+function loadState() {
+    try {
+        const raw = localStorage.getItem('gemini_app_state_v2');
+        if (raw) {
+            appState = JSON.parse(raw);
+            // migrate old key if needed
+        } else {
+            const old = localStorage.getItem('gemini_app_state_v1');
+            if (old) {
+                appState = JSON.parse(old);
+                localStorage.setItem('gemini_app_state_v2', old);
+            } else {
+                appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+    } catch (e) {
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    if (!appState.settings) appState.settings = { theme: "dark", soundEnabled: true, appRunning: true, appKilled: false };
+    if (appState.settings.appRunning === undefined) appState.settings.appRunning = true;
+    if (appState.settings.appKilled === undefined) appState.settings.appKilled = false;
+    if (!appState.activityLog) appState.activityLog = [];
+    applyTheme(appState.settings.theme || "dark");
+}
+
+function saveState() {
+    try {
+        localStorage.setItem('gemini_app_state_v2', JSON.stringify(appState));
+    } catch (e) {
+        showToast("تحذير: مساحة التخزين ممتلئة. احذف بعض المرفقات.");
+    }
+}
+
+function logActivity(action, details) {
+    if (!appState.activityLog) appState.activityLog = [];
+    appState.activityLog.unshift({
+        time: new Date().toLocaleString('ar-EG'),
+        action,
+        details: details || ""
+    });
+    if (appState.activityLog.length > 100) appState.activityLog.length = 100;
+    saveState();
+}
+
+/* ================= DEVICE ACCOUNTS (this device only) ================= */
+function loadDeviceAccounts() {
+    try {
+        const raw = localStorage.getItem(DEVICE_ACCOUNTS_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+}
+
+function saveDeviceAccounts(list) {
+    try {
+        localStorage.setItem(DEVICE_ACCOUNTS_KEY, JSON.stringify(list));
+    } catch (e) {}
+}
+
+function rememberDeviceAccount(client) {
+    if (!client || !client.id) return;
+    let list = loadDeviceAccounts();
+    list = list.filter(a => a.id !== client.id);
+    list.unshift({
+        id: client.id,
+        name: client.name,
+        code: client.code,
+        pin: client.pin,
+        google: client.google || ""
+    });
+    // keep max 20
+    if (list.length > 20) list = list.slice(0, 20);
+    saveDeviceAccounts(list);
+}
+
+function removeDeviceAccount(clientId) {
+    let list = loadDeviceAccounts().filter(a => a.id !== clientId);
+    saveDeviceAccounts(list);
+}
+
+function renderDeviceAccountsSection() {
+    const section = document.getElementById('device-accounts-section');
+    const listEl = document.getElementById('device-accounts-list');
+    if (!section || !listEl) return;
+    const accounts = loadDeviceAccounts();
+    // only show accounts that still exist and are not blocked
+    const valid = accounts.filter(a => {
+        const c = appState.clients.find(x => x.id === a.id);
+        return c && !c.blocked;
+    });
+    // sync cleaned list
+    if (valid.length !== accounts.length) {
+        saveDeviceAccounts(valid.map(a => {
+            const c = appState.clients.find(x => x.id === a.id);
+            return { id: c.id, name: c.name, code: c.code, pin: c.pin, google: c.google || "" };
+        }));
+    }
+    if (valid.length === 0) {
+        section.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+    }
+    section.classList.remove('hidden');
+    listEl.innerHTML = '';
+    valid.forEach(a => {
+        const row = document.createElement('div');
+        row.className = 'device-account-row';
+        row.innerHTML = `
+            <div>
+                <div class="da-name">${escapeHtml(a.name)}</div>
+                <div class="da-code">الكود: ${escapeHtml(a.code)}</div>
+            </div>
+            <span style="color:var(--accent); font-size:12px; font-weight:700;">دخول ›</span>`;
+        row.onclick = () => loginFromDeviceAccount(a.id);
+        listEl.appendChild(row);
+    });
+}
+
+function loginFromDeviceAccount(clientId) {
+    if (isAppKilled()) {
+        showKilledScreen();
+        return;
+    }
+    const client = appState.clients.find(c => c.id === clientId);
+    if (!client) {
+        removeDeviceAccount(clientId);
+        renderDeviceAccountsSection();
+        showToast("هذا الحساب لم يعد موجوداً.");
+        return;
+    }
+    if (client.blocked) {
+        showToast("عذراً، هذا الحساب محظور.");
+        return;
+    }
+    if (!isAppRunning()) {
+        // stopped: show stop message for clients, don't login
+        showStoppedOverlayForClient();
+        return;
+    }
+    showToast(`تم تسجيل الدخول (${client.name})`);
+    loginAsClient(client.id);
+}
+
+function isAppKilled() {
+    return !!(appState && appState.settings && appState.settings.appKilled);
+}
+
+function isAppRunning() {
+    if (isAppKilled()) return false;
+    return !(appState && appState.settings && appState.settings.appRunning === false);
+}
+
+function updateAppStatusBanner() {
+    const banner = document.getElementById('app-status-banner');
+    if (!banner) return;
+    if (isAppKilled()) {
+        banner.classList.add('hidden');
+        return;
+    }
+    if (!isAppRunning()) {
+        banner.classList.remove('hidden');
+        banner.innerText = 'تم إيقاف التطبيق';
+    } else {
+        banner.classList.add('hidden');
+    }
+}
+
+function showKilledScreen() {
+    hideAllScreens();
+    const killed = document.getElementById('app-killed-screen');
+    const stopped = document.getElementById('app-stopped-screen');
+    if (stopped) stopped.classList.add('hidden');
+    if (killed) killed.classList.remove('hidden');
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) themeBtn.style.display = 'none';
+}
+
+function showStoppedOverlayForClient() {
+    const stopped = document.getElementById('app-stopped-screen');
+    if (stopped) stopped.classList.remove('hidden');
+    // auto hide after a moment so they stay on login? User said: black screen with message when they try to enter.
+    // Keep visible until they can't proceed - show overlay on top of login.
+}
+
+function hideStoppedOverlay() {
+    const stopped = document.getElementById('app-stopped-screen');
+    if (stopped) stopped.classList.add('hidden');
+}
+
+function setAppRunning(running) {
+    if (!appState.settings) appState.settings = {};
+    appState.settings.appRunning = !!running;
+    saveState();
+    updateAppStatusBanner();
+    logActivity(running ? "تشغيل التطبيق" : "إيقاف التطبيق", "");
+}
+
+function killAppPermanently() {
+    if (!appState.settings) appState.settings = {};
+    appState.settings.appKilled = true;
+    appState.settings.appRunning = false;
+    appState.currentUser = null;
+    saveState();
+    // also mark in a separate key so even if state is wiped it persists... user wants permanent
+    try { localStorage.setItem('gemini9_app_killed_flag', '1'); } catch (e) {}
+    showKilledScreen();
+    logActivity("إلغاء التطبيق", "نهائي");
+}
+
+
+
+/* ================= INDEXEDDB FOR MEDIA ================= */
+function openMediaDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+                db.createObjectStore(MEDIA_STORE, { keyPath: "id" });
+            }
+        };
+        req.onsuccess = (e) => { mediaDB = e.target.result; resolve(mediaDB); };
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function storeMedia(id, blob, meta) {
+    return new Promise((resolve, reject) => {
+        if (!mediaDB) return reject("DB not ready");
+        const tx = mediaDB.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).put({ id, blob, meta, created: Date.now() });
+        tx.oncomplete = () => resolve(id);
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+function getMedia(id) {
+    return new Promise((resolve, reject) => {
+        if (!mediaDB) return reject("DB not ready");
+        const tx = mediaDB.transaction(MEDIA_STORE, "readonly");
+        const req = tx.objectStore(MEDIA_STORE).get(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function deleteMedia(id) {
+    return new Promise((resolve) => {
+        if (!mediaDB) return resolve();
+        const tx = mediaDB.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+    });
+}
+
+/* ================= THEME ================= */
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    // also update admin toggle if visible
+    document.querySelectorAll('[onclick="toggleTheme()"]').forEach(el => {
+        if (el.classList.contains('icon-action-btn')) el.textContent = theme === 'dark' ? '☀️' : '🌙';
+    });
+}
+
+function toggleTheme() {
+    const next = (appState.settings.theme === 'dark') ? 'light' : 'dark';
+    appState.settings.theme = next;
+    applyTheme(next);
+    saveState();
+    showToast(next === 'dark' ? "تم تفعيل الوضع الداكن" : "تم تفعيل الوضع الفاتح");
+}
+
+/* ================= SOUND ================= */
+function playNotificationSound() {
+    if (!appState.settings || !appState.settings.soundEnabled) return;
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 880;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.35);
+    } catch (e) {}
+}
+
+/* ================= TOAST & MODALS ================= */
+function showToast(msg) {
+    const box = document.getElementById('toast-box');
+    box.innerText = msg;
+    box.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+}
+
+function openModal(html) {
+    document.getElementById('modal-body').innerHTML = html;
+    document.getElementById('modal-container').classList.remove('hidden');
+}
+
+function closeModal() {
+    document.getElementById('modal-container').classList.add('hidden');
+}
+
+function closeDrawer(e) {
+    if (!e || e.target.id === 'drawer-container') {
+        document.getElementById('drawer-container').classList.add('hidden');
+    }
+}
+
+/** Custom confirm modal – returns Promise<boolean> */
+function customConfirm(title, message, confirmText = "نعم", cancelText = "إلغاء", danger = false) {
+    return new Promise((resolve) => {
+        openModal(`
+            <h3 style="font-size:16px;">${escapeHtml(title)}</h3>
+            <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">${escapeHtml(message)}</p>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+                <button type="button" class="btn ${danger ? 'btn-danger' : ''}" style="flex:1;" id="cfm-yes">${escapeHtml(confirmText)}</button>
+                <button type="button" class="btn btn-secondary" style="flex:1;" id="cfm-no">${escapeHtml(cancelText)}</button>
+            </div>
+        `);
+        document.getElementById('cfm-yes').onclick = () => { closeModal(); resolve(true); };
+        document.getElementById('cfm-no').onclick = () => { closeModal(); resolve(false); };
+    });
+}
+
+/** Custom prompt modal – returns Promise<string|null> */
+function customPrompt(title, message, defaultValue = "", placeholder = "") {
+    return new Promise((resolve) => {
+        openModal(`
+            <h3 style="font-size:16px;">${escapeHtml(title)}</h3>
+            ${message ? `<p style="font-size:13px; color:var(--text-secondary);">${escapeHtml(message)}</p>` : ''}
+            <input type="text" id="cpr-input" class="input-field" value="${escapeHtml(defaultValue)}" placeholder="${escapeHtml(placeholder)}" autofocus>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+                <button type="button" class="btn" style="flex:1;" id="cpr-ok">تأكيد</button>
+                <button type="button" class="btn btn-secondary" style="flex:1;" id="cpr-cancel">إلغاء</button>
+            </div>
+        `);
+        const inp = document.getElementById('cpr-input');
+        inp.focus();
+        inp.select();
+        const submit = () => { const v = inp.value.trim(); closeModal(); resolve(v || null); };
+        document.getElementById('cpr-ok').onclick = submit;
+        document.getElementById('cpr-cancel').onclick = () => { closeModal(); resolve(null); };
+        inp.onkeydown = (e) => { if (e.key === 'Enter') submit(); };
+    });
+}
+
+/** Custom password prompt */
+function customPasswordPrompt(title, message) {
+    return new Promise((resolve) => {
+        openModal(`
+            <h3 style="font-size:16px;">${escapeHtml(title)}</h3>
+            ${message ? `<p style="font-size:13px; color:var(--text-secondary);">${escapeHtml(message)}</p>` : ''}
+            <input type="password" id="cpw-input" class="input-field" placeholder="أدخل الرقم السري" autofocus>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+                <button type="button" class="btn" style="flex:1;" id="cpw-ok">تأكيد</button>
+                <button type="button" class="btn btn-secondary" style="flex:1;" id="cpw-cancel">إلغاء</button>
+            </div>
+        `);
+        const inp = document.getElementById('cpw-input');
+        inp.focus();
+        const submit = () => { const v = inp.value; closeModal(); resolve(v); };
+        document.getElementById('cpw-ok').onclick = submit;
+        document.getElementById('cpw-cancel').onclick = () => { closeModal(); resolve(null); };
+        inp.onkeydown = (e) => { if (e.key === 'Enter') submit(); };
+    });
+}
+
+/* ================= LONG PRESS WITH VISUAL FEEDBACK ================= */
+function addLongPressListener(element, callback, duration = 600) {
+    let timer = null;
+    let startTime = 0;
+    let progressEl = null;
+
+    const start = (e) => {
+        if (e.type === 'mousedown' && e.button !== 0) return;
+        startTime = Date.now();
+        element.classList.add('long-pressing');
+        // visual progress
+        progressEl = document.createElement('div');
+        progressEl.className = 'lp-progress visible';
+        element.style.position = 'relative';
+        element.appendChild(progressEl);
+        const anim = () => {
+            if (!timer) return;
+            const pct = Math.min(1, (Date.now() - startTime) / duration);
+            progressEl.style.setProperty('--lp-angle', (pct * 360) + 'deg');
+            if (pct < 1) requestAnimationFrame(anim);
+        };
+        requestAnimationFrame(anim);
+        timer = setTimeout(() => {
+            element.classList.remove('long-pressing');
+            if (progressEl) progressEl.remove();
+            callback();
+            timer = null;
+        }, duration);
+    };
+    const cancel = () => {
+        clearTimeout(timer);
+        timer = null;
+        element.classList.remove('long-pressing');
+        if (progressEl) { progressEl.remove(); progressEl = null; }
+    };
+
+    element.addEventListener('mousedown', start);
+    element.addEventListener('touchstart', start, { passive: true });
+    element.addEventListener('mouseup', cancel);
+    element.addEventListener('mouseleave', cancel);
+    element.addEventListener('touchend', cancel);
+    element.addEventListener('touchcancel', cancel);
+}
+
+/* ================= HELPERS ================= */
+function escapeHtml(text) {
+    if (text == null) return '';
+    const div = document.createElement('div');
+    div.innerText = String(text);
+    return div.innerHTML;
+}
+
+function getCurrentTime() {
+    return new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+}
+
+function normalizePathNode(item, fallbackIdx) {
+    if (typeof item === 'string') {
+        return { id: 'p_' + fallbackIdx + '_' + Math.random().toString(36).slice(2, 7), name: item, selectionType: 'single', subSelectionType: 'single', subPaths: [] };
+    }
+    if (item && typeof item === 'object') {
+        if (!item.id) item.id = 'p_' + fallbackIdx + '_' + Math.random().toString(36).slice(2, 7);
+        if (!item.selectionType) item.selectionType = 'single';
+        if (!item.subSelectionType) item.subSelectionType = 'single';
+        if (!Array.isArray(item.subPaths)) item.subPaths = [];
+        item.subPaths = item.subPaths.map((sub, i) => normalizePathNode(sub, i));
+        return item;
+    }
+    return { id: 'p_' + fallbackIdx, name: String(item), selectionType: 'single', subSelectionType: 'single', subPaths: [] };
+}
+
+function ensureNormalizedServices() {
+    if (!appState.startMessage || !Array.isArray(appState.startMessage.services)) return;
+    appState.startMessage.services.forEach(srv => {
+        if (!srv.pathSelectionType) srv.pathSelectionType = 'single';
+        if (!Array.isArray(srv.paths)) srv.paths = [];
+        srv.paths = srv.paths.map((p, idx) => normalizePathNode(p, idx));
+    });
+}
+
+/* ================= NAVIGATION ================= */
+function hideAllScreens() {
+    ['screen-login', 'screen-admin-verify', 'screen-client', 'screen-admin', 'screen-admin-chat'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+    });
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) themeBtn.style.display = 'none';
+}
+
+function switchToLogin() {
+    hideAllScreens();
+    hideStoppedOverlay();
+    if (isAppKilled()) {
+        showKilledScreen();
+        return;
+    }
+    document.getElementById('screen-login').classList.remove('hidden');
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) themeBtn.style.display = 'flex';
+    renderDeviceAccountsSection();
+    updateAppStatusBanner();
+}
+
+async function confirmClientLogout() {
+    closeDrawer();
+    const ok = await customConfirm("تأكيد تسجيل الخروج", "هل أنت متأكد أنك تريد الخروج؟", "نعم", "إلغاء", true);
+    if (ok) fullLogout();
+}
+
+/** Admin logout with double confirmation */
+async function confirmAdminLogout() {
+    const ok1 = await customConfirm("تأكيد تسجيل الخروج", "هل أنت متأكد أنك تريد الخروج؟", "نعم", "إلغاء", true);
+    if (!ok1) return;
+    const ok2 = await customConfirm("تأكيد نهائي", "هل أنت متأكد أنك تريد الخروج؟", "نعم", "إلغاء", true);
+    if (ok2) fullLogout();
+}
+
+function fullLogout() {
+    if (appState.currentUser && appState.currentUser.role === 'client') {
+        const c = appState.clients.find(x => x.id === appState.currentUser.id);
+        if (c) c.lastActiveAt = 0;
+    }
+    appState.currentUser = null;
+    saveState();
+    // clear all login fields
+    ['reg-name','reg-code','reg-pin','reg-google','old-name','old-code','old-pin','login-google-existing'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    switchToLogin();
+}
+
+/* ================= LOGIN ================= */
+function generateUniqueClientPin() {
+    const usedPins = new Set(appState.clients.map(c => String(c.pin || '')).filter(Boolean));
+    let pin = '', guard = 0;
+    do {
+        pin = String(Math.floor(100000 + Math.random() * 900000));
+        guard++;
+    } while (usedPins.has(pin) && guard < 1000);
+    return pin;
+}
+
+function autoGenerateUniquePin() {
+    // Works on the "new registration" form
+    const pinField = document.getElementById('reg-pin');
+    pinField.value = generateUniqueClientPin();
+    showToast("تم اختيار رقم سري فريد تلقائياً: " + pinField.value);
+}
+
+/** ===== 1) تسجيل حساب جديد ===== */
+function handleNewRegistration() {
+    const name = document.getElementById('reg-name').value.trim();
+    const code = document.getElementById('reg-code').value.trim();
+    const pin = document.getElementById('reg-pin').value.trim();
+    const google = document.getElementById('reg-google').value.trim();
+
+    if (!name || !code || !pin) {
+        showToast("يرجى إدخال الإسم والكود والرقم السري.");
+        return;
+    }
+
+    // Admin path (name + code match admin)
+    if (name === appState.adminConfig.name && code === appState.adminConfig.code) {
+        sessionStorage.setItem('temp_admin_google', google);
+        hideAllScreens();
+        document.getElementById('screen-admin-verify').classList.remove('hidden');
+        return;
+    }
+
+    // Prevent creating duplicate account with same name+code
+    const existingSame = appState.clients.find(c =>
+        c.name.trim().toLowerCase() === name.toLowerCase() && c.code.trim() === code
+    );
+    if (existingSame) {
+        showToast("يوجد حساب بنفس الاسم والكود. استخدم قسم (تسجيل بحساب قديم).");
+        return;
+    }
+
+    // PIN must be unique
+    if (appState.clients.find(c => c.pin === pin)) {
+        showToast("هذا الرقم السري مستخدم بالفعل! اضغط تلقائي لرقم فريد.");
+        return;
+    }
+
+    // If Google already linked to another client
+    if (google) {
+        const byGoogle = appState.clients.find(c => c.google && c.google.toLowerCase() === google.toLowerCase());
+        if (byGoogle) {
+            showToast("حساب جوجل هذا مرتبط بحساب قديم. استخدم دخول بحساب جوجل.");
+            return;
+        }
+    }
+
+    const client = {
+        id: "c_" + Date.now(),
+        name, code, pin,
+        google: google || "",
+        purchaseCode: "",
+        blocked: false,
+        conversations: [{
+            id: "conv_" + Date.now(),
+            title: "محادثة 1",
+            status: "ongoing",
+            activated: false,
+            messages: []
+        }]
+    };
+    appState.clients.push(client);
+    saveState();
+    rememberDeviceAccount(client);
+    if (google) saveCredentialToDevice(google, name);
+    showToast(`تم إنشاء حسابك بنجاح • رقمك السري: ${pin}`);
+    logActivity("عميل جديد", client.name);
+    if (!isAppRunning()) {
+        showStoppedOverlayForClient();
+        switchToLogin();
+        return;
+    }
+    loginAsClient(client.id);
+}
+
+/** ===== 2) تسجيل بحساب قديم (اسم + كود + رقم سري) ===== */
+function handleOldAccountLogin() {
+    const name = document.getElementById('old-name').value.trim();
+    const code = document.getElementById('old-code').value.trim();
+    const pin = document.getElementById('old-pin').value.trim();
+
+    if (!name || !code || !pin) {
+        showToast("يرجى إدخال الإسم والكود والرقم السري.");
+        return;
+    }
+
+    // Admin path
+    if (name === appState.adminConfig.name && code === appState.adminConfig.code) {
+        hideAllScreens();
+        document.getElementById('screen-admin-verify').classList.remove('hidden');
+        return;
+    }
+
+    // Look for exact match: name + code + pin
+    const matched = appState.clients.find(c =>
+        c.name.trim().toLowerCase() === name.toLowerCase() &&
+        c.code.trim() === code &&
+        c.pin === pin
+    );
+
+    if (!matched) {
+        // Maybe name+code exist but wrong pin
+        const byNameCode = appState.clients.find(c =>
+            c.name.trim().toLowerCase() === name.toLowerCase() && c.code.trim() === code
+        );
+        if (byNameCode) {
+            if (byNameCode.blocked) {
+                showToast("عذراً، هذا الحساب محظور.");
+                return;
+            }
+            showToast("الرقم السري غير صحيح لهذا الحساب.");
+            return;
+        }
+        showToast("لا يوجد حساب بهذه المواصفات. تأكد من البيانات أو سجّل حساباً جديداً.");
+        return;
+    }
+
+    if (matched.blocked) {
+        showToast("عذراً، هذا الحساب محظور.");
+        return;
+    }
+
+    rememberDeviceAccount(matched);
+    if (!isAppRunning()) {
+        showStoppedOverlayForClient();
+        return;
+    }
+    showToast(`تم تسجيل الدخول بنجاح (${matched.name})`);
+    loginAsClient(matched.id);
+}
+
+const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+let currentGooglePickerMode = 'new';
+
+window.onDeviceGoogleAccountSelected = function(email) {
+    if (!email) return;
+    const cleanEmail = email.trim();
+    if (currentGooglePickerMode === 'new') {
+        const el = document.getElementById('reg-google');
+        if (el) el.value = cleanEmail;
+        showToast("تم اختيار الحساب: " + cleanEmail);
+    } else {
+        document.getElementById('login-google-existing').value = cleanEmail;
+        handleGoogleRestoreWithEmail(cleanEmail);
+    }
+};
+
+function handleGoogleRestore() {
+    const google = document.getElementById('login-google-existing').value.trim();
+    if (!google) { showToast("يرجى كتابة حساب جوجل أو اختياره."); return; }
+    handleGoogleRestoreWithEmail(google);
+}
+
+function parseJwtPayload(token) {
+    try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+            '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+        ).join(''));
+        return JSON.parse(jsonPayload);
+    } catch (e) { return null; }
+}
+
+async function triggerDeviceGooglePicker(mode) {
+    currentGooglePickerMode = mode;
+    if (window.Android && typeof window.Android.pickGoogleAccount === 'function') {
+        window.Android.pickGoogleAccount(mode); return;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pickGoogleAccount) {
+        window.webkit.messageHandlers.pickGoogleAccount.postMessage({ mode }); return;
+    }
+    if (window.google && google.accounts && google.accounts.id && !GOOGLE_CLIENT_ID.startsWith("YOUR_GOOGLE_CLIENT_ID")) {
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: (response) => {
+                const payload = parseJwtPayload(response.credential);
+                if (payload && payload.email) window.onDeviceGoogleAccountSelected(payload.email);
+            },
+            auto_select: false, cancel_on_tap_outside: true
+        });
+        google.accounts.id.prompt();
+        return;
+    }
+    if (navigator.credentials && navigator.credentials.get) {
+        try {
+            const cred = await navigator.credentials.get({
+                password: true,
+                federated: { providers: ['https://accounts.google.com'] },
+                mediation: 'required'
+            });
+            if (cred && cred.id) { window.onDeviceGoogleAccountSelected(cred.id); return; }
+        } catch (err) {}
+    }
+    showToast("يرجى ربط GOOGLE_CLIENT_ID أو جسر الأندرويد.");
+}
+
+function handleGoogleRestoreWithEmail(google) {
+    if (!google) return;
+    const isAdm = appState.adminConfig.adminsList.find(a => a.google && a.google.toLowerCase() === google.toLowerCase());
+    if (isAdm) { loginAsAdmin(); return; }
+    const client = appState.clients.find(c => c.google && c.google.toLowerCase() === google.toLowerCase());
+    if (client) {
+        if (client.blocked) { showToast("عذراً، هذا الحساب محظور."); return; }
+        rememberDeviceAccount(client);
+        if (!isAppRunning()) {
+            showStoppedOverlayForClient();
+            return;
+        }
+        showToast(`تم استعادة حسابك: ${client.name}`);
+        loginAsClient(client.id);
+    } else {
+        showToast("هذا الحساب غير مسجل من قبل.");
+    }
+}
+
+async function verifyAdminPasswords() {
+    const p1 = document.getElementById('adm-p1').value;
+    const p2 = document.getElementById('adm-p2').value;
+    const p3 = document.getElementById('adm-p3').value;
+    const p4 = document.getElementById('adm-p4').value;
+
+    if (p1 === appState.adminConfig.p1 && p2 === appState.adminConfig.p2 &&
+        p3 === appState.adminConfig.p3 && p4 === appState.adminConfig.p4) {
+        openModal(`
+            <h3 style="font-size:17px;">رمز الدخول</h3>
+            <p style="font-size:13px; color:var(--text-secondary);">اكتب رمز الدخول للتأكيد:</p>
+            <input type="password" id="modal-entry-code" class="input-field" placeholder="رمز الدخول">
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn" style="flex:1;" onclick="confirmAdminEntryCode()">تأكيد</button>
+                <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إلغاء</button>
+            </div>
+        `);
+    } else {
+        showToast("الأرقام السرية غير صحيحة!");
+    }
+}
+
+function confirmAdminEntryCode() {
+    const code = document.getElementById('modal-entry-code').value;
+    if (code === appState.adminConfig.entryCode) {
+        const tempGoogle = sessionStorage.getItem('temp_admin_google');
+        if (tempGoogle && !appState.adminConfig.adminsList.some(a => a.google === tempGoogle)) {
+            appState.adminConfig.adminsList.push({ name: appState.adminConfig.name, google: tempGoogle });
+            saveState();
+        }
+        closeModal();
+        loginAsAdmin();
+        logActivity("دخول أدمن", "نجاح");
+    } else {
+        showToast("رمز الدخول خاطئ!");
+    }
+}
+
+function saveCredentialToDevice(email, name) {
+    if (email && window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+        try {
+            const cred = new PasswordCredential({ id: email, name: name || email, password: "google_linked_account" });
+            navigator.credentials.store(cred);
+        } catch (e) {}
+    }
+}
+
+function touchClientPresence() {
+    if (appState.currentUser && appState.currentUser.role === 'client') {
+        const client = appState.clients.find(c => c.id === appState.currentUser.id);
+        if (client) { client.lastActiveAt = Date.now(); saveState(); }
+    }
+}
+
+setInterval(() => {
+    if (appState && appState.currentUser && appState.currentUser.role === 'client' && !document.hidden) {
+        touchClientPresence();
+    }
+}, 30000);
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        touchClientPresence();
+        if (appState && !document.getElementById('admin-tab-settings').classList.contains('hidden')) {
+            renderAdminSettingsStats();
+        }
+    }
+});
+
+function loginAsClient(clientId) {
+    if (isAppKilled()) { showKilledScreen(); return; }
+    if (!isAppRunning()) {
+        showStoppedOverlayForClient();
+        return;
+    }
+    appState.currentUser = { role: 'client', id: clientId };
+    const client = appState.clients.find(c => c.id === clientId);
+    if (client) {
+        client.lastActiveAt = Date.now();
+        rememberDeviceAccount(client);
+    }
+    saveState();
+    if (!client.conversations.length) {
+        client.conversations.push({
+            id: "conv_" + Date.now(), title: "محادثة 1", status: "ongoing", activated: false, messages: []
+        });
+        saveState();
+    }
+    activeClientConvId = client.conversations[0].id;
+    hideAllScreens();
+    document.getElementById('screen-client').classList.remove('hidden');
+    renderClientScreen();
+}
+
+function loginAsAdmin() {
+    if (isAppKilled()) { showKilledScreen(); return; }
+    hideStoppedOverlay();
+    appState.currentUser = { role: 'admin' };
+    saveState();
+    hideAllScreens();
+    document.getElementById('screen-admin').classList.remove('hidden');
+    switchAdminTab('chats');
+}
+
+/* ================= CLIENT SCREEN ================= */
+function renderClientScreen() {
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    if (!client) return;
+
+    document.getElementById('client-header-name').innerText = appState.adminConfig.displayName;
+    const avatarEl = document.getElementById('client-header-avatar');
+    if (appState.adminConfig.displayAvatar) {
+        avatarEl.innerHTML = `<img src="${appState.adminConfig.displayAvatar}" alt="Avatar">`;
+    } else {
+        avatarEl.innerText = appState.adminConfig.displayName.charAt(0);
+    }
+
+    const conv = client.conversations.find(c => c.id === activeClientConvId) || client.conversations[0];
+    activeClientConvId = conv.id;
+    document.getElementById('client-conv-title').innerText = conv.title + (conv.status === 'ended' ? ' • منتهية' : '');
+
+    const chatBox = document.getElementById('client-chat-box');
+    chatBox.innerHTML = '';
+
+    if (conv.messages.length === 0) {
+        chatBox.innerHTML = `
+            <div class="empty-chat-hint">
+                <div style="font-weight:700; font-size:14px; margin-bottom:6px;">ابدأ محادثتك الآن</div>
+                <div style="font-size:12px; color:var(--text-secondary); line-height:1.6;">
+                    لتفعيل الإرسال، اضغط على زر <strong style="color:var(--accent);">(=)</strong> في الأسفل واختر <strong>رسالة البدء</strong>.
+                </div>
+            </div>`;
+        return;
+    }
+
+    conv.messages.forEach(m => {
+        const div = document.createElement('div');
+        div.className = `bubble ${m.sender === 'client' ? 'bubble-out' : 'bubble-in'}`;
+        div.innerHTML = formatMessageContent(m) + `<div class="bubble-time">${m.time}</div>`;
+        chatBox.appendChild(div);
+    });
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function toggleStartMenu() {
+    document.getElementById('client-start-popup').classList.toggle('hidden');
+    document.getElementById('client-attach-popup').classList.add('hidden');
+}
+
+function triggerStartMessage() {
+    ensureNormalizedServices();
+    document.getElementById('client-start-popup').classList.add('hidden');
+    const box = document.getElementById('client-start-msg-box');
+    box.classList.remove('hidden');
+    document.getElementById('start-msg-welcome').innerText = appState.startMessage.welcome || "اختر الخدمة المطلوبة:";
+    selectedStartServiceId = null;
+    selectedStartTrail = [];
+    selectedStartMultiItems = [];
+    document.getElementById('start-msg-paths').classList.add('hidden');
+    renderStartMessageServices();
+}
+
+function renderStartMessageServices() {
+    const container = document.getElementById('start-msg-services');
+    container.innerHTML = '';
+    appState.startMessage.services.forEach(srv => {
+        const span = document.createElement('span');
+        span.className = `choice-chip ${selectedStartServiceId === srv.id ? 'active' : ''}`;
+        span.innerText = srv.name;
+        span.onclick = () => {
+            selectedStartServiceId = srv.id;
+            selectedStartTrail = [];
+            selectedStartMultiItems = [];
+            renderStartMessageServices();
+            renderStartMessagePaths(srv);
+        };
+        container.appendChild(span);
+    });
+}
+
+function renderStartMessagePaths(srv) {
+    const pathContainer = document.getElementById('start-msg-paths');
+    if (!srv.paths || srv.paths.length === 0) {
+        pathContainer.classList.add('hidden');
+        return;
+    }
+    pathContainer.classList.remove('hidden');
+    pathContainer.innerHTML = '';
+
+    let currentOptions = srv.paths;
+    let currentMode = srv.pathSelectionType || 'single';
+    let level = 0;
+
+    while (currentOptions && currentOptions.length > 0) {
+        const currentLevel = level;
+        const isMultiLevel = currentMode === 'multi';
+        const selectedNodeAtLevel = !isMultiLevel ? (selectedStartTrail[currentLevel] || null) : null;
+
+        const levelWrap = document.createElement('div');
+        levelWrap.style.cssText = currentLevel > 0
+            ? 'margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.14); display:flex; flex-direction:column; gap:6px;'
+            : 'display:flex; flex-direction:column; gap:6px;';
+
+        const lbl = document.createElement('div');
+        lbl.style.cssText = 'font-size:12px; color:var(--text-secondary); display:flex; justify-content:space-between; align-items:center;';
+        const parentTitle = currentLevel === 0 ? 'المسار' : selectedStartTrail[currentLevel - 1].name;
+        lbl.innerHTML = isMultiLevel
+            ? `<span>اختر من (${escapeHtml(parentTitle)}) <strong style="color:var(--accent);">(يمكنك اختيار أكثر من زر)</strong>:</span>`
+            : `<span>اختر من (${escapeHtml(parentTitle)}):</span>`;
+        levelWrap.appendChild(lbl);
+
+        const chipGroup = document.createElement('div');
+        chipGroup.className = 'chip-group';
+
+        currentOptions.forEach(node => {
+            const isSelected = isMultiLevel
+                ? selectedStartMultiItems.some(item => item.id === node.id)
+                : (selectedNodeAtLevel && selectedNodeAtLevel.id === node.id);
+
+            const span = document.createElement('span');
+            span.className = `choice-chip ${isSelected ? 'active' : ''}`;
+            span.innerText = node.name;
+            span.onclick = () => {
+                if (isMultiLevel) {
+                    if (isSelected) selectedStartMultiItems = selectedStartMultiItems.filter(item => item.id !== node.id);
+                    else selectedStartMultiItems.push(node);
+                } else {
+                    selectedStartMultiItems = [];
+                    if (isSelected) selectedStartTrail = selectedStartTrail.slice(0, currentLevel);
+                    else {
+                        selectedStartTrail = selectedStartTrail.slice(0, currentLevel);
+                        selectedStartTrail[currentLevel] = node;
+                    }
+                }
+                renderStartMessagePaths(srv);
+            };
+            chipGroup.appendChild(span);
+        });
+
+        levelWrap.appendChild(chipGroup);
+        pathContainer.appendChild(levelWrap);
+
+        if (!isMultiLevel && selectedNodeAtLevel && selectedNodeAtLevel.subPaths && selectedNodeAtLevel.subPaths.length > 0) {
+            currentOptions = selectedNodeAtLevel.subPaths;
+            currentMode = selectedNodeAtLevel.subSelectionType || 'single';
+            level++;
+        } else break;
+    }
+}
+
+function confirmStartSelection() {
+    if (!selectedStartServiceId) {
+        showToast("يرجى اختيار خدمة أولاً أو الضغط على شيء آخر.");
+        return;
+    }
+    const srv = appState.startMessage.services.find(s => s.id === selectedStartServiceId);
+    const lines = [`📌 الخدمة المطلوبة: ${srv.name}`];
+    if (selectedStartTrail.length > 0) lines.push(`🧭 المسار: ${selectedStartTrail.map(n => n.name).join(' ← ')}`);
+    if (selectedStartMultiItems.length > 0) {
+        lines.push(`✅ الاختيارات المحددة:`);
+        selectedStartMultiItems.forEach(item => lines.push(`   • ${item.name}`));
+    }
+    activateAndSendClientMessage('text', lines.join('\n'));
+    document.getElementById('client-start-msg-box').classList.add('hidden');
+}
+
+function cancelStartSelection() {
+    document.getElementById('client-start-msg-box').classList.add('hidden');
+}
+
+function selectOtherOption() {
+    activateAndSendClientMessage('text', 'شيء آخر');
+    document.getElementById('client-start-msg-box').classList.add('hidden');
+}
+
+function activateAndSendClientMessage(type, content) {
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    const conv = client.conversations.find(c => c.id === activeClientConvId);
+    conv.activated = true;
+    conv.status = 'ongoing';
+    conv.hiddenFromAdmin = false;
+    client.hiddenFromBlockedList = false;
+    conv.messages.push({ sender: 'client', type, content, time: getCurrentTime() });
+    saveState();
+    renderClientScreen();
+    playNotificationSound();
+}
+
+function sendClientMessage() {
+    const input = document.getElementById('client-msg-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    const conv = client.conversations.find(c => c.id === activeClientConvId);
+    if (!conv.activated) {
+        showToast("فعّل المحادثة أولاً بالضغط على (=) واختيار رسالة البدء.");
+        return;
+    }
+    conv.status = 'ongoing';
+    conv.hiddenFromAdmin = false;
+    client.hiddenFromBlockedList = false;
+    conv.messages.push({ sender: 'client', type: 'text', content: text, time: getCurrentTime() });
+    input.value = '';
+    saveState();
+    renderClientScreen();
+}
+
+/* Client Drawer */
+function openClientDrawer() {
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    let html = `
+        <button type="button" class="btn" style="width:100%;" onclick="openClientAdsView()">الإعلانات</button>
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; font-size:14px;">المحادثات السابقة</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="createNewClientConv()">+ محادثة جديدة</button>
+        </div>
+        <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">`;
+
+    client.conversations.forEach(c => {
+        const isAct = c.id === activeClientConvId;
+        html += `
+            <div class="conv-row ${isAct ? 'active-conv' : ''}" onclick="selectClientConv('${c.id}')">
+                <span style="font-size:13px; font-weight:600;">${escapeHtml(c.title)}</span>
+                <div style="position:relative;" onclick="event.stopPropagation(); toggleConvDotsMenu('${c.id}')">
+                    <span style="padding:4px 8px; font-weight:bold; font-size:16px;">⋮</span>
+                    <div id="dots-menu-${c.id}" class="floating-menu hidden" style="left:0; top:28px;">
+                        <div class="floating-item" onclick="renameClientConv('${c.id}')">إعادة تسمية المحادثة</div>
+                    </div>
+                </div>
+            </div>`;
+    });
+    html += `</div>
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <button type="button" class="btn btn-danger" style="width:100%;" onclick="confirmClientLogout()">تسجيل خروج</button>`;
+    document.getElementById('drawer-body').innerHTML = html;
+    document.getElementById('drawer-container').classList.remove('hidden');
+}
+
+function toggleConvDotsMenu(convId) {
+    document.querySelectorAll('[id^="dots-menu-"]').forEach(el => {
+        if (el.id !== `dots-menu-${convId}`) el.classList.add('hidden');
+    });
+    document.getElementById(`dots-menu-${convId}`).classList.toggle('hidden');
+}
+
+async function renameClientConv(convId) {
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    const conv = client.conversations.find(c => c.id === convId);
+    closeDrawer();
+    const val = await customPrompt("إعادة تسمية المحادثة", "", conv.title, "الاسم الجديد");
+    if (val) {
+        conv.title = val;
+        saveState();
+        renderClientScreen();
+        openClientDrawer();
+    } else {
+        openClientDrawer();
+    }
+}
+
+function createNewClientConv() {
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    const num = client.conversations.length + 1;
+    const newConv = { id: "conv_" + Date.now(), title: `محادثة ${num}`, status: "ongoing", activated: false, messages: [] };
+    client.conversations.push(newConv);
+    activeClientConvId = newConv.id;
+    saveState();
+    closeDrawer();
+    renderClientScreen();
+}
+
+function selectClientConv(convId) {
+    activeClientConvId = convId;
+    closeDrawer();
+    renderClientScreen();
+}
+
+function openClientAdsView() {
+    closeDrawer();
+    const client = appState.clients.find(c => c.id === appState.currentUser.id);
+    const hasSent = client.conversations.some(c => c.messages.length > 0);
+    let visibleAds = [...appState.ads.all];
+    if (hasSent) visibleAds = visibleAds.concat(appState.ads.sent);
+    else visibleAds = visibleAds.concat(appState.ads.unsent);
+
+    let adsHtml = `<h3 style="font-size:17px;">الإعلانات</h3>`;
+    if (visibleAds.length === 0) {
+        adsHtml += `<p style="color:var(--text-secondary); font-size:13px;">لا توجد إعلانات حالياً.</p>`;
+    } else {
+        visibleAds.forEach(ad => {
+            adsHtml += `
+                <div style="background:var(--bg-input); padding:12px; border-radius:12px; border:1px solid var(--border-strong);">
+                    ${formatMessageContent(ad)}
+                    <div style="font-size:10px; color:var(--text-secondary); margin-top:6px;">${ad.time || ''}</div>
+                </div>`;
+        });
+    }
+    adsHtml += `<button type="button" class="btn btn-secondary" onclick="closeModal()">إغلاق</button>`;
+    openModal(adsHtml);
+}
+
+/* ================= ADMIN DASHBOARD ================= */
+function switchAdminTab(tab) {
+    ['chats', 'status', 'clients', 'blocked', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+        document.getElementById(`nav-${t}`).classList.remove('active');
+    });
+    document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+    document.getElementById(`nav-${tab}`).classList.add('active');
+    const titles = { chats: "الدردشات", status: "صفات المراسلة", clients: "جميع العملاء", blocked: "حظر العملاء", settings: "الإعدادات" };
+    document.getElementById('admin-page-title').innerText = titles[tab];
+    if (tab === 'chats') renderAdminHomeChats();
+    if (tab === 'status') renderAdminStatusTab();
+    if (tab === 'clients') renderAllClients();
+    if (tab === 'blocked') renderBlockedClients();
+    if (tab === 'settings') renderAdminSettingsStats();
+}
+
+function renderAdminSettingsStats() {
+    const totalClients = appState.clients.length;
+    const now = Date.now();
+    const activeClients = appState.clients.filter(c => {
+        if (c.blocked) return false;
+        const isCurrentSession = appState.currentUser && appState.currentUser.role === 'client' && appState.currentUser.id === c.id;
+        const isRecentlyOnline = c.lastActiveAt && (now - c.lastActiveAt) <= 5 * 60 * 1000;
+        return isCurrentSession || isRecentlyOnline;
+    }).length;
+    const totalEl = document.getElementById('stat-total-clients');
+    const activeEl = document.getElementById('stat-active-clients');
+    if (totalEl) totalEl.innerText = totalClients;
+    if (activeEl) activeEl.innerText = activeClients;
+    refreshAppRunToggleButton();
+}
+
+function renderAdminHomeChats() {
+    const list = document.getElementById('admin-active-chats-list');
+    list.innerHTML = '';
+    const visibleItems = [];
+    appState.clients.forEach(c => {
+        if (c.blocked || c.hiddenFromBlockedList) return;
+        c.conversations.forEach(conv => {
+            if (conv.hiddenFromAdmin) return;
+            const clientMsgs = conv.messages.filter(m => m.sender === 'client');
+            if (clientMsgs.length === 0) return;
+            visibleItems.push({ client: c, conv, lastClientMsg: clientMsgs[clientMsgs.length - 1] });
+        });
+    });
+
+    if (visibleItems.length === 0) {
+        list.innerHTML = '<div style="text-align:center; color:var(--text-secondary); padding:40px 10px; font-size:13px;">لا توجد رسائل واردة من العملاء حتى الآن.</div>';
+        return;
+    }
+
+    visibleItems.reverse().forEach(item => {
+        const { client: c, conv, lastClientMsg } = item;
+        const card = document.createElement('div');
+        card.className = 'strip-card';
+        card.innerHTML = `
+            <div style="overflow:hidden;">
+                <div class="strip-title">${escapeHtml(c.name)} <span style="font-size:12px; color:var(--accent); font-weight:600;">(#${escapeHtml(c.code)})</span> • <span style="font-size:11px; color:var(--text-secondary);">${escapeHtml(conv.title)}</span></div>
+                <div class="strip-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">الكود: ${escapeHtml(c.code)}${c.purchaseCode ? ` | كود الشراء: <span style="color:var(--accent); font-weight:700;">${escapeHtml(c.purchaseCode)}</span>` : ''}</div>
+            </div>
+            <span style="font-size:11px; color:var(--text-secondary); flex-shrink:0;">${lastClientMsg ? lastClientMsg.time : ''}</span>`;
+        addLongPressListener(card, async () => {
+            const ok = await customConfirm("خيارات الدردشة", `${c.name} - ${conv.title}`, "حذف من القائمة", "إلغاء", true);
+            if (ok) {
+                hideConvFromAdmin(c.id, conv.id);
+            }
+        });
+        card.onclick = () => openAdminChat(c.id, conv.id);
+        list.appendChild(card);
+    });
+}
+
+function hideConvFromAdmin(clientId, convId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    if (!c) return;
+    const conv = c.conversations.find(x => x.id === convId);
+    if (!conv) return;
+    conv.hiddenFromAdmin = true;
+    saveState();
+    renderAdminHomeChats();
+    renderAdminStatusTab();
+    showToast("تم حذف المحادثة من القائمة.");
+}
+
+function switchStatusSubTab(sub) {
+    currentStatusSubTab = sub;
+    document.getElementById('btn-sub-ongoing').classList.toggle('active', sub === 'ongoing');
+    document.getElementById('btn-sub-ended').classList.toggle('active', sub === 'ended');
+    renderAdminStatusTab();
+}
+
+function renderAdminStatusTab() {
+    const list = document.getElementById('admin-status-list');
+    list.innerHTML = '';
+    let found = false;
+    appState.clients.forEach(c => {
+        if (c.blocked) return;
+        c.conversations.forEach(conv => {
+            if (conv.messages.length === 0 || conv.hiddenFromAdmin) return;
+            if (conv.status === currentStatusSubTab) {
+                found = true;
+                const card = document.createElement('div');
+                card.className = 'strip-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="strip-title">${escapeHtml(c.name)} • <span style="color:var(--accent);">${escapeHtml(conv.title)}</span></div>
+                        <div class="strip-sub">كود العميل: ${escapeHtml(c.code)}</div>
+                    </div>
+                    <span style="font-size:11px; padding:3px 8px; border-radius:6px; background:var(--bg-input); color:${currentStatusSubTab === 'ongoing' ? 'var(--accent)' : 'var(--text-secondary)'};">
+                        ${currentStatusSubTab === 'ongoing' ? 'جاري' : 'إنتهت'}
+                    </span>`;
+                addLongPressListener(card, async () => {
+                    openModal(`
+                        <h3 style="font-size:16px;">خيارات المحادثة</h3>
+                        <p style="font-size:13px; color:var(--text-secondary);">${escapeHtml(c.name)} - ${escapeHtml(conv.title)}</p>
+                        <button type="button" class="btn" onclick="renameAdminConv('${c.id}', '${conv.id}'); closeModal();">إعادة تسمية</button>
+                        <button type="button" class="btn btn-danger" onclick="hideConvFromAdmin('${c.id}', '${conv.id}'); closeModal();">حذف من القائمة</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                    `);
+                });
+                card.onclick = () => openAdminChat(c.id, conv.id);
+                list.appendChild(card);
+            }
+        });
+    });
+    if (!found) {
+        list.innerHTML = `<div style="text-align:center; color:var(--text-secondary); padding:40px 10px; font-size:13px;">لا توجد محادثات في هذا القسم.</div>`;
+    }
+}
+
+function filterAllClients(filter) {
+    currentClientFilter = filter;
+    ['all', 'sent', 'unsent'].forEach(f => {
+        document.getElementById(`btn-filter-${f}`).classList.toggle('active', f === filter);
+    });
+    renderAllClients();
+}
+
+function renderAllClients() {
+    const list = document.getElementById('admin-all-clients-list');
+    const query = document.getElementById('search-all-clients').value.trim().toLowerCase();
+    list.innerHTML = '';
+    const filtered = appState.clients.filter(c => {
+        const hasSent = c.conversations.some(conv => conv.messages.some(m => m.sender === 'client'));
+        if (currentClientFilter === 'sent' && !hasSent) return false;
+        if (currentClientFilter === 'unsent' && hasSent) return false;
+        if (query) {
+            const matchName = c.name.toLowerCase().includes(query);
+            const matchCode = c.code.toLowerCase().includes(query);
+            const matchPurchase = c.purchaseCode && c.purchaseCode.toLowerCase().includes(query);
+            if (!matchName && !matchCode && !matchPurchase) return false;
+        }
+        return true;
+    });
+    if (filtered.length === 0) {
+        list.innerHTML = '<div style="text-align:center; color:var(--text-secondary); padding:30px 10px; font-size:13px;">لا يوجد عملاء مطابقون.</div>';
+        return;
+    }
+    filtered.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'strip-card';
+        card.innerHTML = `
+            <div>
+                <div class="strip-title">${escapeHtml(c.name)}</div>
+                <div class="strip-sub">الكود: ${escapeHtml(c.code)} | كود الشراء: <span style="color:var(--accent);">${escapeHtml(c.purchaseCode || 'غير محدد')}</span></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openClientHistoryModal('${c.id}')">سجل المحادثة</button>`;
+        addLongPressListener(card, () => openEditClientModal(c.id));
+        card.onclick = () => openClientHistoryModal(c.id);
+        list.appendChild(card);
+    });
+}
+
+function openClientHistoryModal(clientId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    if (!c) return;
+    let convsHtml = c.conversations.map(conv => {
+        const statusText = conv.status === 'ongoing' ? 'جاري المحادثة' : 'إنتهت المحادثة';
+        const statusColor = conv.status === 'ongoing' ? 'var(--accent)' : 'var(--text-secondary)';
+        const hiddenBadge = conv.hiddenFromAdmin ? ' <span style="font-size:10px; color:#ff9eb0;">(محذوفة من القائمة)</span>' : '';
+        return `
+            <div class="strip-card" style="padding:10px 12px;" onclick="closeModal(); openAdminChat('${c.id}', '${conv.id}')">
+                <div>
+                    <div class="strip-title" style="font-size:13px;">${escapeHtml(conv.title)}${hiddenBadge}</div>
+                    <div class="strip-sub">الحالة: <span style="color:${statusColor}; font-weight:700;">${statusText}</span> • الرسائل: ${conv.messages.length}</div>
+                </div>
+                <span style="font-size:12px; color:var(--accent); font-weight:700;">فتح ‹</span>
+            </div>`;
+    }).join('');
+    openModal(`
+        <h3 style="font-size:16px;">سجل المحادثة: ${escapeHtml(c.name)}</h3>
+        <div style="font-size:12px; color:var(--text-secondary);">الكود: ${escapeHtml(c.code)} | كود الشراء: ${escapeHtml(c.purchaseCode || 'غير محدد')}</div>
+        <div style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto;">
+            ${convsHtml || '<p style="font-size:13px; color:var(--text-secondary);">لا توجد محادثات.</p>'}
+        </div>
+        <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn" style="flex:1;" onclick="closeModal(); openEditClientModal('${c.id}')">تعديل البيانات</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إغلاق</button>
+        </div>
+    `);
+}
+
+function openEditClientModal(clientId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    openModal(`
+        <h3 style="font-size:16px;">تعديل بيانات العميل</h3>
+        <label style="font-size:12px; color:var(--text-secondary);">الإسم:</label>
+        <input type="text" id="edit-c-name" class="input-field" value="${escapeHtml(c.name)}">
+        <label style="font-size:12px; color:var(--text-secondary);">الكود:</label>
+        <input type="text" id="edit-c-code" class="input-field" value="${escapeHtml(c.code)}">
+        <label style="font-size:12px; color:var(--text-secondary);">كود الشراء:</label>
+        <input type="text" id="edit-c-purchase" class="input-field" value="${escapeHtml(c.purchaseCode || '')}" placeholder="أدخل كود الشراء">
+        <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn" style="flex:1;" onclick="saveClientEdits('${c.id}')">حفظ</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إلغاء</button>
+        </div>
+    `);
+}
+
+function saveClientEdits(clientId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    c.name = document.getElementById('edit-c-name').value.trim() || c.name;
+    c.code = document.getElementById('edit-c-code').value.trim() || c.code;
+    c.purchaseCode = document.getElementById('edit-c-purchase').value.trim();
+    saveState();
+    closeModal();
+    renderAllClients();
+    showToast("تم حفظ التعديلات.");
+    logActivity("تعديل عميل", c.name);
+}
+
+function openAdEditorModal() {
+    const targetNames = { all: "كل العملاء", sent: "الذين أرسلوا", unsent: "الذين لم يرسلوا" };
+    const currentAds = appState.ads[currentClientFilter];
+    let previousAdsHtml = currentAds.map((ad, idx) => `
+        <div style="background:var(--bg-input); padding:10px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="flex:1; font-size:13px;">${formatMessageContent(ad)}</div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteAdItem('${currentClientFilter}', ${idx})">حذف</button>
+        </div>`).join('');
+    openModal(`
+        <h3 style="font-size:16px;">إعلان موجه إلى: <span style="color:var(--accent);">${targetNames[currentClientFilter]}</span></h3>
+        <div style="max-height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+            ${previousAdsHtml || '<p style="font-size:12px; color:var(--text-secondary);">لا توجد إعلانات سابقة.</p>'}
+        </div>
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <div class="composer-bar" style="padding:0; border:none; background:transparent;">
+            <input type="text" id="ad-text-input" class="composer-input" placeholder="اكتب نص الإعلان...">
+            <button type="button" class="round-btn send" onclick="sendAdMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </button>
+            <div style="position:relative;">
+                <button type="button" class="round-btn tool" onclick="toggleAttachMenu('ad')">+</button>
+                <div id="ad-attach-popup" class="floating-menu hidden" style="bottom:48px; left:0;">
+                    <div class="floating-item" onclick="triggerFileUpload('ad', 'image')">📷 صورة</div>
+                    <div class="floating-item" onclick="triggerFileUpload('ad', 'video')">🎬 فيديو</div>
+                    <div class="floating-item" onclick="triggerFileUpload('ad', 'file')">📎 ملف</div>
+                    <div class="floating-item" onclick="triggerFileUpload('ad', 'audio')">🎵 صوت</div>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+    `);
+}
+
+function sendAdMessage() {
+    const txt = document.getElementById('ad-text-input').value.trim();
+    if (!txt) return;
+    appState.ads[currentClientFilter].push({ type: 'text', content: txt, time: getCurrentTime() });
+    saveState();
+    openAdEditorModal();
+}
+
+function deleteAdItem(filter, idx) {
+    appState.ads[filter].splice(idx, 1);
+    saveState();
+    openAdEditorModal();
+}
+
+function renderBlockedClients() {
+    const list = document.getElementById('admin-blocked-list');
+    const q = document.getElementById('search-blocked-clients').value.trim().toLowerCase();
+    list.innerHTML = '';
+    const filtered = appState.clients.filter(c => {
+        if (c.hiddenFromBlockedList) return false;
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) ||
+               (c.purchaseCode && c.purchaseCode.toLowerCase().includes(q));
+    });
+    if (filtered.length === 0) {
+        list.innerHTML = '<div style="text-align:center; color:var(--text-secondary); padding:30px 10px; font-size:13px;">لا يوجد عملاء.</div>';
+        return;
+    }
+    filtered.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'strip-card';
+        card.innerHTML = `
+            <div>
+                <div class="strip-title">${escapeHtml(c.name)} ${c.blocked ? '<span style="font-size:11px; color:var(--danger);">(محظور)</span>' : ''}</div>
+                <div class="strip-sub">كود: ${escapeHtml(c.code)} | شراء: ${escapeHtml(c.purchaseCode || '-')}</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); removeClientFromBlockedView('${c.id}')">مسح</button>`;
+        addLongPressListener(card, () => {
+            openModal(`
+                <h3 style="font-size:16px;">خيارات العميل: ${escapeHtml(c.name)}</h3>
+                <button type="button" class="btn ${c.blocked ? '' : 'btn-danger'}" onclick="toggleBlockAndRemoveClient('${c.id}'); closeModal();">
+                    ${c.blocked ? 'إلغاء الحظر' : 'حظر ومسح من القائمة'}
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="removeClientFromBlockedView('${c.id}'); closeModal();">مسح من عندي فقط</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+            `);
+        });
+        list.appendChild(card);
+    });
+}
+
+function removeClientFromBlockedView(clientId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    if (!c) return;
+    c.hiddenFromBlockedList = true;
+    saveState();
+    renderBlockedClients();
+    showToast("تم مسح العميل من القائمة.");
+}
+
+function toggleBlockAndRemoveClient(clientId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    if (!c) return;
+    c.blocked = !c.blocked;
+    if (c.blocked) c.hiddenFromBlockedList = true;
+    saveState();
+    renderBlockedClients();
+    renderAdminHomeChats();
+    renderAdminStatusTab();
+    showToast(c.blocked ? "تم حظر العميل." : "تم إلغاء الحظر.");
+    logActivity(c.blocked ? "حظر عميل" : "إلغاء حظر", c.name);
+}
+
+/* ================= ADMIN CHAT ================= */
+function openAdminChat(clientId, convId) {
+    activeAdminTargetClientId = clientId;
+    activeAdminTargetConvId = convId;
+    hideAllScreens();
+    document.getElementById('screen-admin-chat').classList.remove('hidden');
+    renderAdminChatScreen();
+}
+
+function closeAdminChat() {
+    hideAllScreens();
+    document.getElementById('screen-admin').classList.remove('hidden');
+    renderAdminHomeChats();
+    renderAdminStatusTab();
+}
+
+function renderAdminChatScreen() {
+    const c = appState.clients.find(x => x.id === activeAdminTargetClientId);
+    const conv = c.conversations.find(x => x.id === activeAdminTargetConvId) || c.conversations[0];
+    activeAdminTargetConvId = conv.id;
+    document.getElementById('adm-chat-client-name').innerText = `${c.name} • ${conv.title}`;
+    document.getElementById('adm-chat-client-code').innerText = c.code;
+    document.getElementById('adm-chat-purchase-code').innerText = c.purchaseCode || 'لا يوجد';
+    const box = document.getElementById('admin-chat-box');
+    box.innerHTML = '';
+    conv.messages.forEach(m => {
+        const div = document.createElement('div');
+        div.className = `bubble ${m.sender === 'admin' ? 'bubble-out' : 'bubble-in'}`;
+        div.innerHTML = formatMessageContent(m) + `<div class="bubble-time">${m.time}</div>`;
+        box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+}
+
+function sendAdminMessage() {
+    const input = document.getElementById('admin-msg-input');
+    const txt = input.value.trim();
+    if (!txt) return;
+    const c = appState.clients.find(x => x.id === activeAdminTargetClientId);
+    const conv = c.conversations.find(x => x.id === activeAdminTargetConvId);
+    conv.messages.push({ sender: 'admin', type: 'text', content: txt, time: getCurrentTime() });
+    input.value = '';
+    saveState();
+    renderAdminChatScreen();
+    playNotificationSound();
+}
+
+function openAdminChatDrawer() {
+    const c = appState.clients.find(x => x.id === activeAdminTargetClientId);
+    let html = `<div style="font-weight:700; font-size:15px;">محادثات العميل: ${escapeHtml(c.name)}</div><div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">`;
+    c.conversations.forEach(conv => {
+        const isAct = conv.id === activeAdminTargetConvId;
+        html += `
+            <div class="conv-row ${isAct ? 'active-conv' : ''}" onclick="activeAdminTargetConvId='${conv.id}'; closeDrawer(); renderAdminChatScreen();">
+                <span style="font-size:13px; font-weight:600;">${escapeHtml(conv.title)} <small style="color:var(--text-secondary);">(${conv.status === 'ongoing' ? 'جارية' : 'منتهية'})</small></span>
+                <div style="position:relative;" onclick="event.stopPropagation(); toggleConvDotsMenu('adm_${conv.id}')">
+                    <span style="padding:4px 8px; font-weight:bold; font-size:16px;">⋮</span>
+                    <div id="dots-menu-adm_${conv.id}" class="floating-menu hidden" style="left:0; top:28px;">
+                        <div class="floating-item" onclick="renameAdminConv('${c.id}', '${conv.id}'); openAdminChatDrawer();">إعادة تسمية</div>
+                        <div class="floating-item" onclick="endAdminConv('${c.id}', '${conv.id}')">تم الإنتهاء</div>
+                    </div>
+                </div>
+            </div>`;
+    });
+    html += `</div>`;
+    document.getElementById('drawer-body').innerHTML = html;
+    document.getElementById('drawer-container').classList.remove('hidden');
+}
+
+async function renameAdminConv(clientId, convId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    const conv = c.conversations.find(x => x.id === convId);
+    closeDrawer();
+    const val = await customPrompt("إعادة تسمية المحادثة", "", conv.title, "الاسم الجديد");
+    if (val) {
+        conv.title = val;
+        saveState();
+        if (!document.getElementById('screen-admin-chat').classList.contains('hidden')) renderAdminChatScreen();
+        renderAdminStatusTab();
+    }
+}
+
+function endAdminConv(clientId, convId) {
+    const c = appState.clients.find(x => x.id === clientId);
+    const conv = c.conversations.find(x => x.id === convId);
+    conv.status = 'ended';
+    saveState();
+    closeDrawer();
+    showToast("تم نقل المحادثة إلى (إنتهت المحادثة).");
+    renderAdminChatScreen();
+    logActivity("إنهاء محادثة", `${c.name} - ${conv.title}`);
+}
+
+
+/* ================= SUPABASE CLOUD SYNC (المتحكم الرئيسي) ================= */
+const SB_CFG_KEY = 'gemini9_supabase_cfg_v1';
+const SB_ROW_ID = 'main_state';
+const DEFAULT_SB_URL = 'https://usgbstspdjmgcyyynvbw.supabase.co';
+const DEFAULT_SB_KEY = 'sb_publishable_65EmPjq412svGZBogiln1w_CFQn-oRw';
+
+let sbCfg = { url: DEFAULT_SB_URL, key: DEFAULT_SB_KEY };
+
+try {
+    const savedCfg = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+    sbCfg = {
+        url: (savedCfg.url && String(savedCfg.url).trim()) || DEFAULT_SB_URL,
+        key: (savedCfg.key && String(savedCfg.key).trim()) || DEFAULT_SB_KEY
+    };
+} catch (e) {}
+
+function hasSupabase() {
+    return Boolean(String(sbCfg.url || '').trim() && String(sbCfg.key || '').trim());
+}
+
+function updateSyncBadge(text, connected = false) {
+    const el = document.getElementById('syncStatus');
+    if (!el) return;
+    el.textContent = text;
+    if (connected) el.classList.add('connected');
+    else el.classList.remove('connected');
+}
+
+async function pushToCloud() {
+    if (!hasSupabase()) return false;
+    const base = String(sbCfg.url).replace(/\/+$/, '');
+    const endpoint = base + '/rest/v1/app_state?on_conflict=id';
+    const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'apikey': sbCfg.key,
+            'Authorization': 'Bearer ' + sbCfg.key,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+            id: SB_ROW_ID,
+            payload: appState,
+            updated_at: new Date().toISOString()
+        })
+    });
+    if (!res.ok) throw new Error('Supabase push failed: ' + res.status);
+    return true;
+}
+
+async function pullFromCloud(notify = false) {
+    if (!hasSupabase()) {
+        updateSyncBadge('وضع التخزين المحلي');
+        return false;
+    }
+    try {
+        const base = String(sbCfg.url).replace(/\/+$/, '');
+        const endpoint = base + '/rest/v1/app_state?id=eq.' + encodeURIComponent(SB_ROW_ID) + '&select=payload,updated_at';
+        const res = await fetch(endpoint, {
+            headers: {
+                'apikey': sbCfg.key,
+                'Authorization': 'Bearer ' + sbCfg.key
+            }
+        });
+        if (!res.ok) throw new Error('Supabase pull failed: ' + res.status);
+        const rows = await res.json();
+        const remote = rows && rows[0] && rows[0].payload;
+        if (remote && typeof remote === 'object') {
+            // merge carefully - keep currentUser if present
+            const currentUserBackup = appState.currentUser;
+            appState = { ...appState, ...remote };
+            if (currentUserBackup) appState.currentUser = currentUserBackup;
+            saveState();
+            updateSyncBadge('متصل بـ Supabase', true);
+            if (notify) showToast('تم سحب أحدث البيانات من Supabase بنجاح.');
+            // refresh UI if on settings
+            if (typeof renderAdminSettingsStats === 'function') renderAdminSettingsStats();
+            return true;
+        }
+        updateSyncBadge('متصل بـ Supabase (بانتظار إنشاء الجدول أو أول حفظ)', true);
+        return false;
+    } catch (e) {
+        updateSyncBadge('تعذر الاتصال بـ Supabase (محلي)');
+        if (notify) showToast('تعذر الاتصال بـ Supabase. تأكد من إنشاء جدول app_state من SQL Editor.');
+        return false;
+    }
+}
+
+function saveSupabaseConfig() {
+    const urlEl = document.getElementById('sbUrl');
+    const keyEl = document.getElementById('sbKey');
+    if (!urlEl || !keyEl) return;
+    sbCfg.url = urlEl.value.trim();
+    sbCfg.key = keyEl.value.trim();
+    localStorage.setItem(SB_CFG_KEY, JSON.stringify(sbCfg));
+    if (!hasSupabase()) {
+        updateSyncBadge('وضع التخزين المحلي');
+        showToast('تم مسح إعدادات Supabase والعودة للتخزين المحلي.');
+        return;
+    }
+    pushToCloud()
+        .then(() => {
+            updateSyncBadge('متصل بـ Supabase', true);
+            showToast('تم حفظ إعدادات Supabase ورفع البيانات بنجاح.');
+        })
+        .catch(() => pullFromCloud(true));
+}
+
+// Hook into saveState to auto-push when possible (debounced lightly)
+const _origSaveState = saveState;
+saveState = function() {
+    _origSaveState();
+    if (hasSupabase()) {
+        // fire and forget
+        pushToCloud().catch(() => {});
+    }
+};
+
+// Initialize inputs when settings tab opens
+const _origSwitchAdminTab = switchAdminTab;
+switchAdminTab = function(tab) {
+    _origSwitchAdminTab(tab);
+    if (tab === 'settings') {
+        const urlEl = document.getElementById('sbUrl');
+        const keyEl = document.getElementById('sbKey');
+        if (urlEl) urlEl.value = sbCfg.url || '';
+        if (keyEl) keyEl.value = sbCfg.key || '';
+        if (hasSupabase()) pullFromCloud(false);
+        else updateSyncBadge('وضع التخزين المحلي');
+    }
+};
+
+
+/* ================= SETTINGS ================= */
+function openAppearanceSettings() {
+    openModal(`
+        <h3 style="font-size:16px;">إعدادات الظهور للعملاء</h3>
+        <label style="font-size:12px; color:var(--text-secondary);">الإسم الذي يظهر للعملاء:</label>
+        <input type="text" id="set-disp-name" class="input-field" value="${escapeHtml(appState.adminConfig.displayName)}">
+        <label style="font-size:12px; color:var(--text-secondary);">اختر الصورة من الملفات:</label>
+        <input type="file" id="set-disp-avatar" class="input-field" accept="image/*">
+        <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn" style="flex:1;" onclick="saveAppearanceSettings()">حفظ</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إلغاء</button>
+        </div>
+    `);
+}
+
+function saveAppearanceSettings() {
+    const newName = document.getElementById('set-disp-name').value.trim();
+    const fileInput = document.getElementById('set-disp-avatar');
+    if (newName) appState.adminConfig.displayName = newName;
+    if (fileInput.files && fileInput.files[0]) {
+        if (fileInput.files[0].size > MAX_FILE_SIZE) {
+            showToast("الصورة كبيرة جداً (الحد 5 ميجا).");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            appState.adminConfig.displayAvatar = e.target.result;
+            saveState();
+            closeModal();
+            showToast("تم حفظ إعدادات الظهور.");
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    } else {
+        saveState();
+        closeModal();
+        showToast("تم حفظ إعدادات الظهور.");
+    }
+}
+
+async function openLoginChangeSettings() {
+    const pass = await customPasswordPrompt("التحقق", "أدخل الرقم السري للمتابعة:");
+    if (pass === null) return;
+    if (pass !== MASTER_PIN) { showToast("الرقم السري غير صحيح!"); return; }
+
+    openModal(`
+        <h3 style="font-size:16px;">تغيير إعدادات دخول المتحكمين</h3>
+        <input type="text" id="chg-adm-name" class="input-field" value="${escapeHtml(appState.adminConfig.name)}" placeholder="الإسم">
+        <input type="text" id="chg-adm-code" class="input-field" value="${escapeHtml(appState.adminConfig.code)}" placeholder="الكود">
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <input type="text" id="chg-adm-p1" class="input-field" value="${escapeHtml(appState.adminConfig.p1)}" placeholder="الرقم السري الأول">
+        <input type="text" id="chg-adm-p2" class="input-field" value="${escapeHtml(appState.adminConfig.p2)}" placeholder="الرقم السري الثاني">
+        <input type="text" id="chg-adm-p3" class="input-field" value="${escapeHtml(appState.adminConfig.p3)}" placeholder="الرقم السري الثالث">
+        <input type="text" id="chg-adm-p4" class="input-field" value="${escapeHtml(appState.adminConfig.p4)}" placeholder="الرقم السري الرابع">
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <input type="text" id="chg-adm-entry" class="input-field" value="${escapeHtml(appState.adminConfig.entryCode)}" placeholder="رمز الدخول">
+        <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn" style="flex:1;" onclick="confirmSaveLoginSettings()">تأكيد</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إلغاء</button>
+        </div>
+    `);
+}
+
+async function confirmSaveLoginSettings() {
+    const verifyPass = await customPasswordPrompt("تأكيد التعديل", "أدخل الرقم السري مرة أخرى:");
+    if (verifyPass === null) return;
+    if (verifyPass !== MASTER_PIN) { showToast("الرقم السري غير صحيح!"); return; }
+
+    appState.adminConfig.name = document.getElementById('chg-adm-name').value.trim();
+    appState.adminConfig.code = document.getElementById('chg-adm-code').value.trim();
+    appState.adminConfig.p1 = document.getElementById('chg-adm-p1').value.trim();
+    appState.adminConfig.p2 = document.getElementById('chg-adm-p2').value.trim();
+    appState.adminConfig.p3 = document.getElementById('chg-adm-p3').value.trim();
+    appState.adminConfig.p4 = document.getElementById('chg-adm-p4').value.trim();
+    appState.adminConfig.entryCode = document.getElementById('chg-adm-entry').value.trim();
+    saveState();
+    closeModal();
+    showToast("تم تغيير طريقة الدخول بنجاح.");
+    logActivity("تغيير إعدادات الدخول", "");
+}
+
+function openAdminsListModal() {
+    const listHtml = appState.adminConfig.adminsList.length
+        ? appState.adminConfig.adminsList.map(a => `
+            <div class="strip-card" style="padding:10px 12px;">
+                <div>
+                    <div class="strip-title" style="font-size:13px;">${escapeHtml(a.name)}</div>
+                    <div class="strip-sub">${escapeHtml(a.google)}</div>
+                </div>
+                <span style="color:var(--accent); font-size:11px; font-weight:700;">متحكم</span>
+            </div>`).join('')
+        : '<p style="font-size:13px; color:var(--text-secondary);">لم يتم ربط أي حساب جوجل بعد.</p>';
+    openModal(`
+        <h3 style="font-size:16px;">المتحكمون في التطبيق</h3>
+        ${listHtml}
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+    `);
+}
+
+async function triggerWipeData() {
+    const pass = await customPasswordPrompt("محو البيانات", "أدخل الرقم السري لمحو البيانات:");
+    if (pass === null) return;
+    if (pass !== MASTER_PIN) { showToast("الرقم السري غير صحيح!"); return; }
+
+    const ok1 = await customConfirm("تأكيد الحذف", "هل أنت متأكد أنك تريد حذف بيانات التطبيق؟", "نعم", "لا", true);
+    if (!ok1) return;
+    const ok2 = await customConfirm("تأكيد نهائي", "هذا الإجراء لا يمكن التراجع عنه. هل أنت متأكد؟", "نعم، احذف الكل", "إلغاء", true);
+    if (!ok2) return;
+
+    localStorage.removeItem('gemini_app_state_v2');
+    localStorage.removeItem('gemini_app_state_v1');
+    // keep device accounts? user didn't say clear them - keep
+    // clear media db
+    if (mediaDB) {
+        try {
+            const tx = mediaDB.transaction(MEDIA_STORE, "readwrite");
+            tx.objectStore(MEDIA_STORE).clear();
+        } catch (e) {}
+    }
+    appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    // wiping data auto-stops the app for clients
+    appState.settings.appRunning = false;
+    appState.settings.appKilled = false;
+    saveState();
+    closeModal();
+    showToast("تم مسح جميع بيانات التطبيق. تم إيقاف التطبيق تلقائياً.");
+    switchToLogin();
+}
+
+/* ================= START MESSAGE SETTINGS ================= */
+function getPathListAtTrail(srv, trailIds) {
+    let list = srv.paths;
+    for (let i = 0; i < trailIds.length; i++) {
+        const found = list.find(n => n.id === trailIds[i]);
+        if (!found) return null;
+        if (!Array.isArray(found.subPaths)) found.subPaths = [];
+        list = found.subPaths;
+    }
+    return list;
+}
+
+function getPathNodeAtTrail(srv, trailIds) {
+    let list = srv.paths;
+    let current = null;
+    for (let i = 0; i < trailIds.length; i++) {
+        current = list.find(n => n.id === trailIds[i]);
+        if (!current) return null;
+        if (!Array.isArray(current.subPaths)) current.subPaths = [];
+        list = current.subPaths;
+    }
+    return current;
+}
+
+function setPathLevelMode(srvId, trailIds, mode) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    if (!srv) return;
+    if (trailIds.length === 0) srv.pathSelectionType = mode;
+    else {
+        const node = getPathNodeAtTrail(srv, trailIds);
+        if (node) node.subSelectionType = mode;
+    }
+    saveState();
+    openStartMsgSettings();
+}
+
+function openStartMsgSettings() {
+    ensureNormalizedServices();
+    const servicesHtml = appState.startMessage.services.map(srv => `
+        <div id="srv-box-${srv.id}" class="choice-chip ${editingServiceIdForPaths === srv.id ? 'active' : ''}"
+             onclick="selectServiceForPathsEdit('${srv.id}')">${escapeHtml(srv.name)}</div>`).join('');
+
+    let pathsHtml = '', topModeButtonsHtml = '', longPressTargets = [];
+
+    if (editingServiceIdForPaths) {
+        const activeSrv = appState.startMessage.services.find(s => s.id === editingServiceIdForPaths);
+        if (activeSrv) {
+            const validTrail = [];
+            let probeList = activeSrv.paths;
+            for (let i = 0; i < adminSelectedPathTrail.length; i++) {
+                const node = probeList.find(n => n.id === adminSelectedPathTrail[i]);
+                if (node) { validTrail.push(node.id); probeList = node.subPaths; }
+                else break;
+            }
+            adminSelectedPathTrail = validTrail;
+
+            const activeLevelTrailJson = JSON.stringify(adminSelectedPathTrail).replace(/"/g, '&quot;');
+            let activeLevelMode = activeSrv.pathSelectionType || 'single';
+            let activeLevelLabel = activeSrv.name;
+            if (adminSelectedPathTrail.length > 0) {
+                const leafNode = getPathNodeAtTrail(activeSrv, adminSelectedPathTrail);
+                if (leafNode) {
+                    activeLevelMode = leafNode.subSelectionType || 'single';
+                    activeLevelLabel = leafNode.name;
+                }
+            }
+
+            topModeButtonsHtml = `
+                <div style="background:var(--bg-input); padding:8px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.12); display:flex; flex-direction:column; gap:6px;">
+                    <div style="font-size:11px; color:var(--text-secondary);">نوع مستوى (<strong style="color:var(--text-main);">${escapeHtml(activeLevelLabel)}</strong>):</div>
+                    <div class="segment-bar">
+                        <button type="button" class="segment-btn ${activeLevelMode === 'single' ? 'active' : ''}"
+                                onclick="setPathLevelMode('${activeSrv.id}', ${activeLevelTrailJson}, 'single')">إختيار (يدخل لمسار)</button>
+                        <button type="button" class="segment-btn ${activeLevelMode === 'multi' ? 'active' : ''}"
+                                onclick="setPathLevelMode('${activeSrv.id}', ${activeLevelTrailJson}, 'multi')">إختيارات (نهاية المسار)</button>
+                    </div>
+                </div>`;
+
+            let currentList = activeSrv.paths;
+            let currentLevelMode = activeSrv.pathSelectionType || 'single';
+            let parentName = activeSrv.name;
+            let level = 0;
+
+            while (true) {
+                const trailPrefix = adminSelectedPathTrail.slice(0, level);
+                const trailPrefixJson = JSON.stringify(trailPrefix).replace(/"/g, '&quot;');
+                const selectedIdAtLevel = adminSelectedPathTrail[level] || null;
+                const modeBadge = currentLevelMode === 'multi'
+                    ? '<span style="color:var(--accent); font-weight:700;">[إختيارات]</span>'
+                    : '<span style="color:var(--accent-2); font-weight:700;">[إختيار]</span>';
+
+                pathsHtml += `
+                    <div style="${level > 0 ? 'margin-top:10px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);' : ''}">
+                        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                            <span>${level === 0 ? `مسارات خدمة (${escapeHtml(parentName)}):` : `مسارات فرعية تحت (${escapeHtml(parentName)}):`}</span>
+                            ${modeBadge}
+                        </div>
+                        <div class="chip-group" style="align-items:center;">`;
+
+                currentList.forEach(node => {
+                    const isSelected = selectedIdAtLevel === node.id;
+                    const chipDomId = `path-chip-${node.id}`;
+                    const nextTrail = [...trailPrefix, node.id];
+                    const nextTrailJson = JSON.stringify(nextTrail).replace(/"/g, '&quot;');
+                    pathsHtml += `
+                        <div id="${chipDomId}" class="choice-chip ${isSelected ? 'active' : ''}"
+                             onclick="${currentLevelMode === 'multi' ? `openPathOptionsMenu('${activeSrv.id}', ${nextTrailJson})` : `selectAdminPathTrail('${activeSrv.id}', ${nextTrailJson})`}">
+                            ${escapeHtml(node.name)}
+                        </div>`;
+                    longPressTargets.push({ domId: chipDomId, srvId: activeSrv.id, trail: nextTrail });
+                });
+
+                pathsHtml += `
+                            <button type="button" class="btn btn-sm" style="border-radius:50%; width:32px; height:32px; padding:0;"
+                                    title="إضافة مسار" onclick="addNewPathAtTrail('${activeSrv.id}', ${trailPrefixJson})">+</button>
+                        </div>
+                    </div>`;
+
+                if (currentLevelMode === 'single' && selectedIdAtLevel) {
+                    const selectedNode = currentList.find(n => n.id === selectedIdAtLevel);
+                    if (selectedNode) {
+                        currentList = selectedNode.subPaths;
+                        currentLevelMode = selectedNode.subSelectionType || 'single';
+                        parentName = selectedNode.name;
+                        level++;
+                        continue;
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    openModal(`
+        <h3 style="font-size:16px;">إعدادات رسالة البدء</h3>
+        <label style="font-size:12px; color:var(--text-secondary);">رسالة ترحيبية:</label>
+        <textarea id="set-welcome-msg" class="input-field" rows="2">${escapeHtml(appState.startMessage.welcome)}</textarea>
+        <label style="font-size:12px; color:var(--text-secondary);">الخدمات (اضغط مطولاً للخيارات):</label>
+        <div class="chip-group" style="align-items:center;">
+            ${servicesHtml}
+            <button type="button" class="btn btn-sm" style="border-radius:50%; width:34px; height:34px; padding:0;" onclick="addNewServicePrompt()">+</button>
+        </div>
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <div style="font-weight:700; font-size:13px;">مسار الخدمة:</div>
+        ${topModeButtonsHtml}
+        ${pathsHtml || '<p style="font-size:12px; color:var(--text-secondary);">اختر خدمة لإدارة مساراتها.</p>'}
+        <div style="display:flex; gap:8px; margin-top:6px;">
+            <button type="button" class="btn" style="flex:1;" onclick="saveStartMsgWelcome()">حفظ الرسالة</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إغلاق</button>
+        </div>
+    `);
+
+    appState.startMessage.services.forEach(srv => {
+        const el = document.getElementById(`srv-box-${srv.id}`);
+        if (el) addLongPressListener(el, () => openServiceOptionsMenu(srv.id));
+    });
+    longPressTargets.forEach(t => {
+        const pEl = document.getElementById(t.domId);
+        if (pEl) addLongPressListener(pEl, () => openPathOptionsMenu(t.srvId, t.trail));
+    });
+}
+
+function saveStartMsgWelcome() {
+    appState.startMessage.welcome = document.getElementById('set-welcome-msg').value.trim();
+    saveState();
+    showToast("تم حفظ الرسالة الترحيبية.");
+}
+
+async function addNewServicePrompt() {
+    const name = await customPrompt("خدمة جديدة", "أدخل اسم الخدمة الجديدة:");
+    if (name) {
+        const newSrv = { id: "srv_" + Date.now(), name, paths: [], pathSelectionType: 'single' };
+        appState.startMessage.services.push(newSrv);
+        editingServiceIdForPaths = newSrv.id;
+        adminSelectedPathTrail = [];
+        saveState();
+        openStartMsgSettings();
+    }
+}
+
+function selectServiceForPathsEdit(srvId) {
+    editingServiceIdForPaths = srvId;
+    adminSelectedPathTrail = [];
+    openStartMsgSettings();
+}
+
+function selectAdminPathTrail(srvId, trailIds) {
+    editingServiceIdForPaths = srvId;
+    if (adminSelectedPathTrail.length === trailIds.length &&
+        adminSelectedPathTrail.every((val, idx) => val === trailIds[idx])) {
+        adminSelectedPathTrail = trailIds.slice(0, -1);
+    } else {
+        adminSelectedPathTrail = trailIds;
+    }
+    openStartMsgSettings();
+}
+
+function openServiceOptionsMenu(srvId) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    openModal(`
+        <h3 style="font-size:16px;">خيارات الخدمة: ${escapeHtml(srv.name)}</h3>
+        <button type="button" class="btn" onclick="editServiceName('${srvId}')">1. تعديل الخدمة</button>
+        <button type="button" class="btn btn-danger" onclick="deleteServiceWithPin('${srvId}')">2. حذف الخدمة</button>
+        <button type="button" class="btn btn-secondary" onclick="editingServiceIdForPaths='${srvId}'; adminSelectedPathTrail=[]; addNewPathAtTrail('${srvId}', [])">3. إضافة مسار</button>
+        <button type="button" class="btn btn-secondary" onclick="openStartMsgSettings()">رجوع</button>
+    `);
+}
+
+async function editServiceName(srvId) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    const newName = await customPrompt("تعديل الخدمة", "", srv.name);
+    if (newName) {
+        srv.name = newName;
+        saveState();
+    }
+    openStartMsgSettings();
+}
+
+async function deleteServiceWithPin(srvId) {
+    const pin = await customPasswordPrompt("حذف الخدمة", "أدخل الرقم السري للحذف:");
+    if (pin === null) { openStartMsgSettings(); return; }
+    if (pin !== DELETE_PIN) { showToast("الرقم السري غير صحيح!"); openStartMsgSettings(); return; }
+    const ok = await customConfirm("تأكيد الحذف", "هل أنت متأكد أنك تريد حذف هذه الخدمة ومساراتها؟", "نعم", "لا", true);
+    if (ok) {
+        appState.startMessage.services = appState.startMessage.services.filter(s => s.id !== srvId);
+        if (editingServiceIdForPaths === srvId) { editingServiceIdForPaths = null; adminSelectedPathTrail = []; }
+        saveState();
+        showToast("تم حذف الخدمة.");
+    }
+    openStartMsgSettings();
+}
+
+async function addNewPathAtTrail(srvId, parentTrailIds) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    if (!srv) return;
+    const parentNode = parentTrailIds.length ? getPathNodeAtTrail(srv, parentTrailIds) : null;
+    const targetLabel = parentNode ? parentNode.name : srv.name;
+    const pathName = await customPrompt("مسار جديد", `أدخل مسار جديد تحت (${targetLabel}):`);
+    if (pathName) {
+        const targetList = getPathListAtTrail(srv, parentTrailIds);
+        if (targetList) {
+            const newNode = { id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: pathName, subPaths: [], subSelectionType: 'single' };
+            targetList.push(newNode);
+            editingServiceIdForPaths = srvId;
+            adminSelectedPathTrail = [...parentTrailIds, newNode.id];
+            saveState();
+        }
+    }
+    openStartMsgSettings();
+}
+
+function openPathOptionsMenu(srvId, trailIds) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    if (!srv) return;
+    const node = getPathNodeAtTrail(srv, trailIds);
+    if (!node) return;
+    editingServiceIdForPaths = srvId;
+    adminSelectedPathTrail = trailIds;
+    const trailJson = JSON.stringify(trailIds).replace(/"/g, '&quot;');
+    const parentTrailJson = JSON.stringify(trailIds.slice(0, -1)).replace(/"/g, '&quot;');
+    openModal(`
+        <h3 style="font-size:16px;">خيارات المسار: ${escapeHtml(node.name)}</h3>
+        <p style="font-size:12px; color:var(--text-secondary);">الخدمة: ${escapeHtml(srv.name)}</p>
+        <button type="button" class="btn" onclick="editPathNameAtTrail('${srvId}', ${trailJson})">1. تعديل المسار</button>
+        <button type="button" class="btn btn-secondary" onclick="addNewPathAtTrail('${srvId}', ${trailJson})">2. إضافة مسار تحته</button>
+        <button type="button" class="btn btn-secondary" onclick="addNewPathAtTrail('${srvId}', ${parentTrailJson})">3. إنشاء مسار بجانبه</button>
+        <button type="button" class="btn btn-danger" onclick="deletePathAtTrailWithPin('${srvId}', ${trailJson})">4. حذف المسار</button>
+        <button type="button" class="btn btn-secondary" onclick="openStartMsgSettings()">رجوع</button>
+    `);
+}
+
+async function editPathNameAtTrail(srvId, trailIds) {
+    const srv = appState.startMessage.services.find(s => s.id === srvId);
+    const node = srv ? getPathNodeAtTrail(srv, trailIds) : null;
+    if (!node) return;
+    const updated = await customPrompt("تعديل المسار", "", node.name);
+    if (updated) {
+        node.name = updated;
+        saveState();
+        showToast("تم تعديل المسار.");
+    }
+    openStartMsgSettings();
+}
+
+async function deletePathAtTrailWithPin(srvId, trailIds) {
+    const pin = await customPasswordPrompt("حذف المسار", "أدخل الرقم السري لحذف المسار:");
+    if (pin === null) { openPathOptionsMenu(srvId, trailIds); return; }
+    if (pin !== DELETE_PIN) { showToast("الرقم السري غير صحيح!"); openPathOptionsMenu(srvId, trailIds); return; }
+    const ok = await customConfirm("تأكيد الحذف", "هل أنت متأكد أنك تريد حذف هذا المسار وجميع المسارات الفرعية؟", "نعم", "لا", true);
+    if (ok) {
+        const srv = appState.startMessage.services.find(s => s.id === srvId);
+        const parentList = srv ? getPathListAtTrail(srv, trailIds.slice(0, -1)) : null;
+        const targetId = trailIds[trailIds.length - 1];
+        if (parentList) {
+            const idx = parentList.findIndex(n => n.id === targetId);
+            if (idx !== -1) parentList.splice(idx, 1);
+            adminSelectedPathTrail = trailIds.slice(0, -1);
+            saveState();
+            showToast("تم حذف المسار.");
+        }
+    }
+    openStartMsgSettings();
+}
+
+
+/* ================= APP RUN / STOP / KILL ================= */
+function refreshAppRunToggleButton() {
+    const btn = document.getElementById('btn-app-run-toggle');
+    if (!btn) return;
+    if (isAppRunning()) {
+        btn.className = 'btn btn-danger';
+        btn.style.width = '100%';
+        btn.style.marginTop = '4px';
+        btn.textContent = 'إيقاف التشغيل التطبيق';
+    } else {
+        btn.className = 'btn';
+        btn.style.width = '100%';
+        btn.style.marginTop = '4px';
+        btn.textContent = 'إعادة تشغيل التطبيق';
+    }
+}
+
+async function toggleAppRunningFromSettings() {
+    if (isAppKilled()) {
+        showToast("التطبيق ملغى نهائياً.");
+        return;
+    }
+    if (isAppRunning()) {
+        const ok = await customConfirm("إيقاف التطبيق", "هل تريد إيقاف التطبيق؟", "نعم", "لا", true);
+        if (!ok) return;
+        setAppRunning(false);
+        showToast("تم إيقاف التطبيق.");
+        // kick clients currently logged in
+        if (appState.currentUser && appState.currentUser.role === 'client') {
+            appState.currentUser = null;
+            saveState();
+        }
+    } else {
+        const ok = await customConfirm("تشغيل التطبيق", "هل تريد تشغيل التطبيق؟", "نعم", "لا");
+        if (!ok) return;
+        setAppRunning(true);
+        showToast("تم تشغيل التطبيق.");
+    }
+    refreshAppRunToggleButton();
+    updateAppStatusBanner();
+}
+
+function openKillAppModal() {
+    openModal(`
+        <h3 style="font-size:16px;">إلغاء التطبيق</h3>
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">أدخل الأرقام السرية الأربعة لتأكيد إلغاء التطبيق نهائياً.</p>
+        <label style="font-size:12px; color:var(--text-secondary);">أدخل الرقم السري</label>
+        <input type="password" id="kill-p1" class="input-field" placeholder="أدخل الرقم السري" autocomplete="off">
+        <label style="font-size:12px; color:var(--text-secondary);">أدخل الرقم السري</label>
+        <input type="password" id="kill-p2" class="input-field" placeholder="أدخل الرقم السري" autocomplete="off">
+        <label style="font-size:12px; color:var(--text-secondary);">أدخل الرقم السري</label>
+        <input type="password" id="kill-p3" class="input-field" placeholder="أدخل الرقم السري" autocomplete="off">
+        <label style="font-size:12px; color:var(--text-secondary);">أدخل الرقم السري</label>
+        <input type="password" id="kill-p4" class="input-field" placeholder="أدخل الرقم السري" autocomplete="off">
+        <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn btn-danger" style="flex:1;" onclick="confirmKillAppPins()">تأكيد</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal()">إلغاء</button>
+        </div>
+    `);
+}
+
+async function confirmKillAppPins() {
+    const p1 = document.getElementById('kill-p1').value.trim();
+    const p2 = document.getElementById('kill-p2').value.trim();
+    const p3 = document.getElementById('kill-p3').value.trim();
+    const p4 = document.getElementById('kill-p4').value.trim();
+    if (p1 !== KILL_P1 || p2 !== KILL_P2 || p3 !== KILL_P3 || p4 !== KILL_P4) {
+        showToast("الأرقام السرية غير صحيحة!");
+        return;
+    }
+    closeModal();
+    const ok1 = await customConfirm("تأكيد الحذف", "هل أنت متأكد أنك تريد حذف التطبيق؟", "نعم", "لا", true);
+    if (!ok1) return;
+    const ok2 = await customConfirm("تأكيد نهائي", "هل أنت متأكد أنك تريد حذف التطبيق؟", "نعم", "لا", true);
+    if (!ok2) return;
+    killAppPermanently();
+}
+
+
+/* ================= DATA MANAGEMENT (Export / Import) ================= */
+function openDataManagement() {
+    openModal(`
+        <h3 style="font-size:16px;">إدارة البيانات</h3>
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+            يمكنك تصدير نسخة احتياطية من جميع بيانات التطبيق (عملاء، محادثات، إعدادات) أو استيراد نسخة سابقة.
+        </p>
+        <button type="button" class="btn" style="width:100%;" onclick="exportData()">📤 تصدير البيانات (JSON)</button>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('import-file-input').click()">📥 استيراد بيانات</button>
+        <div style="height:1px; background:var(--border-subtle);"></div>
+        <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="sound-toggle" ${appState.settings.soundEnabled ? 'checked' : ''} onchange="toggleSound(this.checked)">
+            تفعيل صوت الإشعارات
+        </label>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+    `);
+}
+
+function toggleSound(enabled) {
+    appState.settings.soundEnabled = enabled;
+    saveState();
+    showToast(enabled ? "تم تفعيل الصوت" : "تم إيقاف الصوت");
+}
+
+function exportData() {
+    const data = JSON.stringify(appState, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gemini9_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("تم تصدير البيانات بنجاح.");
+    logActivity("تصدير بيانات", "");
+    closeModal();
+}
+
+async function handleImportFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+        const text = await file.text();
+        const imported = JSON.parse(text);
+        if (!imported.adminConfig || !Array.isArray(imported.clients)) {
+            showToast("ملف غير صالح.");
+            return;
+        }
+        const ok = await customConfirm("استيراد البيانات", "سيتم استبدال جميع البيانات الحالية. هل أنت متأكد؟", "نعم، استورد", "إلغاء", true);
+        if (!ok) return;
+        appState = imported;
+        if (!appState.settings) appState.settings = { theme: "dark", soundEnabled: true };
+        if (!appState.activityLog) appState.activityLog = [];
+        saveState();
+        applyTheme(appState.settings.theme || "dark");
+        showToast("تم استيراد البيانات بنجاح.");
+        logActivity("استيراد بيانات", file.name);
+        closeModal();
+        fullLogout();
+    } catch (e) {
+        showToast("فشل قراءة الملف.");
+    }
+    event.target.value = '';
+}
+
+function openActivityLog() {
+    const logs = (appState.activityLog || []).slice(0, 50);
+    let html = `<h3 style="font-size:16px;">سجل النشاط</h3>`;
+    if (logs.length === 0) {
+        html += `<p style="font-size:13px; color:var(--text-secondary);">لا يوجد نشاط مسجل بعد.</p>`;
+    } else {
+        html += `<div style="max-height:350px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">`;
+        logs.forEach(l => {
+            html += `<div class="log-item"><strong>${escapeHtml(l.action)}</strong> ${escapeHtml(l.details)}<br><span style="font-size:11px; opacity:0.7;">${escapeHtml(l.time)}</span></div>`;
+        });
+        html += `</div>`;
+    }
+    html += `<button type="button" class="btn btn-secondary" onclick="closeModal()">إغلاق</button>`;
+    openModal(html);
+}
+
+/* ================= ATTACHMENTS ================= */
+function toggleAttachMenu(target) {
+    const el = document.getElementById(`${target}-attach-popup`);
+    el.classList.toggle('hidden');
+    if (target === 'client') document.getElementById('client-start-popup').classList.add('hidden');
+}
+
+function triggerFileUpload(target, type) {
+    document.getElementById(`${target}-attach-popup`).classList.add('hidden');
+    if (target === 'client') {
+        const client = appState.clients.find(c => c.id === appState.currentUser.id);
+        const conv = client.conversations.find(c => c.id === activeClientConvId);
+        if (!conv.activated) {
+            showToast("فعّل المحادثة أولاً من علامة (=) -> رسالة البدء.");
+            return;
+        }
+    }
+    pendingUploadTarget = target;
+    pendingUploadType = type;
+    const fileInput = document.getElementById('hidden-file-input');
+    if (type === 'image') fileInput.accept = "image/*";
+    else if (type === 'video') fileInput.accept = "video/*";
+    else if (type === 'audio') fileInput.accept = "audio/*";
+    else fileInput.accept = "*/*";
+    fileInput.click();
+}
+
+async function handleFileSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > MAX_FILE_SIZE) {
+        showToast(`الملف كبير جداً. الحد الأقصى ${Math.round(MAX_FILE_SIZE/1024/1024)} ميجابايت.`);
+        event.target.value = '';
+        return;
+    }
+
+    showToast("جاري رفع الملف...");
+
+    try {
+        // For small images keep dataURL for simplicity; for larger use IndexedDB
+        const useIndexedDB = file.size > 200 * 1024; // > 200KB
+
+        let content, mediaId = null;
+
+        if (useIndexedDB && mediaDB) {
+            mediaId = "media_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+            await storeMedia(mediaId, file, { name: file.name, type: file.type, size: file.size });
+            content = "idb:" + mediaId;
+        } else {
+            content = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const msgObj = {
+            type: pendingUploadType,
+            content,
+            fileName: file.name,
+            mediaId,
+            time: getCurrentTime()
+        };
+
+        if (pendingUploadTarget === 'client') {
+            msgObj.sender = 'client';
+            const client = appState.clients.find(c => c.id === appState.currentUser.id);
+            const conv = client.conversations.find(c => c.id === activeClientConvId);
+            conv.status = 'ongoing';
+            conv.messages.push(msgObj);
+            saveState();
+            renderClientScreen();
+        } else if (pendingUploadTarget === 'admin') {
+            msgObj.sender = 'admin';
+            const c = appState.clients.find(x => x.id === activeAdminTargetClientId);
+            const conv = c.conversations.find(x => x.id === activeAdminTargetConvId);
+            conv.messages.push(msgObj);
+            saveState();
+            renderAdminChatScreen();
+        } else if (pendingUploadTarget === 'ad') {
+            appState.ads[currentClientFilter].push(msgObj);
+            saveState();
+            openAdEditorModal();
+        }
+        showToast("تم إرسال المرفق.");
+    } catch (err) {
+        showToast("فشل رفع الملف.");
+        console.error(err);
+    }
+    event.target.value = '';
+}
+
+async function resolveMediaUrl(content) {
+    if (!content) return null;
+    if (content.startsWith('idb:')) {
+        const id = content.slice(4);
+        try {
+            const rec = await getMedia(id);
+            if (rec && rec.blob) return URL.createObjectURL(rec.blob);
+        } catch (e) {}
+        return null;
+    }
+    return content; // data URL
+}
+
+function formatMessageContent(m) {
+    if (m.type === 'text') return `<div style="white-space:pre-line;">${escapeHtml(m.content)}</div>`;
+    if (m.type === 'image') {
+        if (m.content && m.content.startsWith('idb:')) {
+            const id = m.content.slice(4);
+            return `<img data-media-id="${id}" class="media-preview" alt="صورة" style="background:var(--bg-input); min-height:80px;">`;
+        }
+        return `<img src="${m.content}" class="media-preview" alt="صورة">`;
+    }
+    if (m.type === 'video') {
+        if (m.content && m.content.startsWith('idb:')) {
+            return `<video data-media-id="${m.content.slice(4)}" controls class="media-preview"></video>`;
+        }
+        return `<video src="${m.content}" controls class="media-preview"></video>`;
+    }
+    if (m.type === 'audio') {
+        if (m.content && m.content.startsWith('idb:')) {
+            return `<audio data-media-id="${m.content.slice(4)}" controls style="max-width:210px; margin-top:4px;"></audio>`;
+        }
+        return `<audio src="${m.content}" controls style="max-width:210px; margin-top:4px;"></audio>`;
+    }
+    if (m.type === 'file') {
+        return `<a href="${m.content.startsWith('idb:') ? '#' : m.content}" download="${escapeHtml(m.fileName || 'file')}" style="color:inherit; text-decoration:underline; font-weight:600;" onclick="if(this.getAttribute('href')==='#'){event.preventDefault(); downloadIdbMedia('${m.content.slice(4)}','${escapeHtml(m.fileName||'file')}');}">📎 ${escapeHtml(m.fileName || 'ملف مرفق')}</a>`;
+    }
+    return '';
+}
+
+async function hydrateMediaElements(container) {
+    if (!container) return;
+    const els = container.querySelectorAll('[data-media-id]');
+    for (const el of els) {
+        const id = el.getAttribute('data-media-id');
+        try {
+            const rec = await getMedia(id);
+            if (rec && rec.blob) {
+                const url = URL.createObjectURL(rec.blob);
+                el.src = url;
+            }
+        } catch (e) {}
+    }
+}
+
+async function downloadIdbMedia(id, fileName) {
+    try {
+        const rec = await getMedia(id);
+        if (rec && rec.blob) {
+            const url = URL.createObjectURL(rec.blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    } catch (e) {
+        showToast("تعذر تحميل الملف.");
+    }
+}
+
+// Override render functions to hydrate media
+const _origRenderClient = renderClientScreen;
+renderClientScreen = function() {
+    _origRenderClient();
+    hydrateMediaElements(document.getElementById('client-chat-box'));
+};
+
+const _origRenderAdminChat = renderAdminChatScreen;
+renderAdminChatScreen = function() {
+    _origRenderAdminChat();
+    hydrateMediaElements(document.getElementById('admin-chat-box'));
+};
+
+/* ================= INIT ================= */
+async function initApp() {
+    loadState();
+    ensureNormalizedServices();
+    try {
+        await openMediaDB();
+    } catch (e) {
+        console.warn("IndexedDB not available, falling back to dataURLs only");
+    }
+
+    // Permanent kill flag (survives wipe)
+    try {
+        if (localStorage.getItem('gemini9_app_killed_flag') === '1') {
+            if (!appState.settings) appState.settings = {};
+            appState.settings.appKilled = true;
+            appState.settings.appRunning = false;
+            saveState();
+        }
+    } catch (e) {}
+
+    // Clear old default placeholder start message if present
+    if (
+        appState.startMessage &&
+        appState.startMessage.welcome === "أهلاً بك! اختر الخدمة المطلوبة للبدء:" &&
+        Array.isArray(appState.startMessage.services) &&
+        appState.startMessage.services.length === 2 &&
+        appState.startMessage.services[0] &&
+        appState.startMessage.services[0].name === "تطبيق"
+    ) {
+        appState.startMessage = { welcome: "", services: [] };
+        saveState();
+    }
+
+    if (isAppKilled()) {
+        showKilledScreen();
+        return;
+    }
+
+    if (appState.currentUser) {
+        if (appState.currentUser.role === 'admin') {
+            loginAsAdmin();
+        } else {
+            const clientExists = appState.clients.find(c => c.id === appState.currentUser.id);
+            if (clientExists && !clientExists.blocked) {
+                if (!isAppRunning()) {
+                    // client session but app stopped -> logout to login with banner
+                    appState.currentUser = null;
+                    saveState();
+                    switchToLogin();
+                    showStoppedOverlayForClient();
+                } else {
+                    loginAsClient(appState.currentUser.id);
+                }
+            } else {
+                fullLogout();
+            }
+        }
+    } else {
+        switchToLogin();
+    }
+}
+
+window.onload = initApp;
+</script>
+</body>
+</html>
